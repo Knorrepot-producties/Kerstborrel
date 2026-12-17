@@ -1,0 +1,1088 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Project Kerstborrel</title>
+<meta name="claude:search" content="Een klikbaar kerst-tekstavontuur waarin je als nieuwe collega de kerstborrel op kantoor op tijd moet regelen. Je maakt eerst je eigen personage met naam, vakgebied, achtergrond en twee eigenschappen, en voert daarna met elke collega een kort gesprek van twee of drie vragen dat bepaalt hoe het afloopt; je kiest zelf welke taak je als volgende oppakt, wat misgaat moet je later rechtzetten, met minipuzzels voor de cv-installatie, de groepenkast en het inparkeren, en de eindbaas is een agendapuzzel. Een getekende kantoorruimte vult zich met slingers, lampjes, een kerstboom en hapjes naarmate je verder komt, en het eindigt met een prijsuitreiking. Lijkt op een keuze-avonturenboek of visual novel.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--pine:#0e3a2b;--deep:#082419;--snow:#fbf8f1;--ink:#17251e;--mut:#5c6a62;--red:#d42a3c;--gold:#f4b731;--line:#e3dccb}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--pine);background-image:radial-gradient(circle at 15% 0,#17614a 0,transparent 55%);color:var(--snow);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+.wrap{max-width:900px;margin:0 auto;padding-block:20px 56px;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.top{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:10px 20px;margin-bottom:14px}
+h1{font:700 clamp(32px,6vw,48px)/1.05 Fredoka,Nunito,sans-serif;margin:0}
+.sub{margin:4px 0 0;color:#cfe3d6;font-size:15px}
+#stat{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;margin:0 0 12px}
+#stat:empty{display:none}
+html{scroll-padding-top:150px}
+body::before{content:"";position:fixed;inset:0 0 auto 0;height:env(safe-area-inset-top,0px);background:var(--deep);z-index:21}
+.sb{background:var(--snow);color:var(--ink);border-radius:16px;padding:10px 14px;box-shadow:0 6px 18px rgba(0,0,0,.35);display:grid;gap:8px;border:3px solid #3fa06a}
+.sb.warn{border-color:#e0a21a}.sb.urg{border-color:var(--red)}
+.sbr{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px}
+.clk{font:700 30px/1 Fredoka,Nunito,sans-serif;font-variant-numeric:tabular-nums;color:#1f7a4a}
+.warn .clk{color:#b7790a}.urg .clk{color:var(--red)}
+.left{font-weight:800;font-size:15px}
+.urg .left{color:var(--red)}
+.sbm{font-size:14px;font-weight:700;color:var(--mut)}
+.sbm b{color:var(--ink)}
+.prog{margin-left:auto;font:600 16px Fredoka,Nunito,sans-serif}
+.alarm{background:var(--red);color:#fff;border-radius:10px;padding:4px 10px;font-weight:800;font-size:14px}
+.urg .alarm{animation:puls 1.1s ease-in-out infinite alternate}
+@keyframes puls{from{opacity:.65}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.urg .alarm{animation:none}}
+.pill{background:var(--deep);border:1px solid #23634a;border-radius:99px;padding:4px 12px;font-weight:800;font-size:14px;white-space:nowrap}
+.pill.clock{background:var(--snow);color:var(--ink);border-color:var(--snow)}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chip{font-size:13px;font-weight:800;padding:3px 10px;border-radius:99px;background:#fff;color:#8a7f6c;border:2px dashed #cfc5b0}
+.chip.on{background:#1f7a4a;color:#fff;border:2px solid #1f7a4a}
+.stage{border-radius:20px 20px 0 0;overflow:hidden;border:5px solid var(--snow);border-bottom:0;background:#e9e2d4}
+.stage svg{display:block;width:100%;height:auto}
+.stage g{transition:opacity .7s}
+.off{opacity:0}
+.box{background:var(--snow);color:var(--ink);border-radius:0 0 20px 20px;padding:22px clamp(16px,4vw,34px) 28px;border-top:6px solid var(--red)}
+.who{display:flex;gap:14px;align-items:center;margin-bottom:12px}
+.who b{display:block;font:600 22px/1.1 Fredoka,Nunito,sans-serif}
+.who span{color:var(--mut);font-size:14px}
+.av{flex:none;width:62px;height:62px;border-radius:50%;background:#fde7c4;border:3px solid var(--red);display:grid;place-items:center;font-size:31px;line-height:1;overflow:hidden;color:var(--ink);font-family:Fredoka,Nunito,sans-serif;font-weight:700}
+.av img{width:100%;height:100%;object-fit:cover}
+.av.s{width:46px;height:46px;font-size:22px;border-width:2px}
+.say{font-size:17px;max-width:68ch}
+.say p{margin:0 0 10px}
+.chs{display:grid;gap:10px;margin-top:18px}
+.ch,.cd{font:inherit;text-align:left;background:#fff;color:var(--ink);border:2px solid var(--line);border-radius:14px;padding:12px 16px;min-height:48px;cursor:pointer}
+.ch:hover,.cd:hover,.pk:hover{border-color:var(--red)}
+.ch.sp{border-color:var(--gold);background:#fff7e2}
+.tag{display:inline-block;background:var(--gold);color:#3b2800;font-size:13px;font-weight:800;border-radius:99px;padding:1px 9px;margin-right:8px;vertical-align:1px}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.go{font:600 18px Fredoka,Nunito,sans-serif;background:var(--red);color:#fff;border:0;border-radius:14px;padding:12px 26px;min-height:48px;cursor:pointer;margin:18px 10px 0 0}
+.go:disabled{opacity:.4;cursor:not-allowed}
+.go.alt{background:var(--pine)}
+.delta{font-size:14px;color:var(--mut);font-weight:800;margin-top:4px}
+.cast{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:12px 8px;margin:18px 0 6px}
+.cast div{display:grid;justify-items:center;gap:4px;font-size:13px;font-weight:700;text-align:center}
+label,h3{display:block;font:600 18px Fredoka,Nunito,sans-serif;margin:22px 0 8px}
+h2{font:600 28px/1.1 Fredoka,Nunito,sans-serif;margin:0 0 10px}
+#naam{font:inherit;font-size:17px;width:100%;max-width:360px;padding:10px 14px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+.picks{display:flex;flex-wrap:wrap;gap:8px}
+.pk{font:inherit;font-weight:700;background:#fff;color:var(--ink);border:2px solid var(--line);border-radius:99px;padding:8px 16px;min-height:44px;cursor:pointer}
+.pk[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:8px}
+.cd b{display:block}.cd small{color:var(--mut);font-size:14px}
+.cd[aria-pressed=true]{border-color:var(--red);background:#fdecee}
+.hint{color:var(--mut);font-size:14px;margin:10px 0 0}
+.score{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:end;margin:6px 0 14px}
+.big{font:700 44px/1 Fredoka,Nunito,sans-serif;color:var(--red)}
+.score small{display:block;color:var(--mut);font-size:14px;font-weight:700}
+.awards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:10px;margin-top:8px}
+.aw{display:flex;gap:10px;align-items:center;background:#fff;border:2px solid var(--line);border-radius:14px;padding:10px}
+.aw.me{border-color:var(--gold);background:#fff7e2}
+.aw b{display:block;font-size:15px;line-height:1.25}.aw span{font-size:13px;color:var(--mut)}
+.msg{background:var(--pine);color:var(--snow);border-radius:16px;padding:22px;margin-top:22px;font:500 21px/1.35 Fredoka,Nunito,sans-serif}
+.msg small{display:block;font:700 14px Nunito,sans-serif;color:#cfe3d6;margin-top:10px}
+.items{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.items span{background:#fff;border:1px solid var(--line);border-radius:99px;padding:2px 10px;font-size:14px;font-weight:700}
+.reply{display:flex;gap:12px;align-items:flex-start;background:#f1ebde;border-radius:16px;padding:12px 16px;margin-bottom:18px;font-size:16px}
+.reply .av{width:40px;height:40px;font-size:20px;border-width:2px}
+.reply p{margin:0}
+.bub{position:relative;background:#fff;border:2px solid var(--line);border-radius:4px 18px 18px 18px;padding:12px 16px;margin:-4px 0 16px 30px;font-size:18px;line-height:1.5;box-shadow:0 2px 0 var(--line)}
+.bub::before{content:"";position:absolute;left:-2px;top:-12px;width:16px;height:12px;background:#fff;border-left:2px solid var(--line);clip-path:polygon(0 0,100% 100%,0 100%)}
+.bub p{margin:0}
+.was{padding-bottom:12px;margin-bottom:14px;border-bottom:2px dashed var(--line)}
+.stp{display:flex;gap:6px;align-items:center;font-size:13px;font-weight:800;color:var(--mut);margin:0 0 12px}
+.stp i{width:22px;height:6px;border-radius:9px;background:var(--line)}.stp i.on{background:var(--red)}
+.out{background:#fff7e2;border:2px solid var(--gold);border-radius:16px;padding:14px 18px;margin-top:14px}
+.out b{display:block;font:600 18px Fredoka,Nunito,sans-serif;margin-bottom:4px}
+.out p{margin:0}
+.pzw{margin-top:14px;overflow-x:auto}
+.pzg{display:grid;grid-template-columns:44px repeat(5,minmax(0,1fr));grid-auto-rows:minmax(42px,auto);gap:3px}
+.pzag{font-size:12px;font-weight:800;text-align:center;align-self:end;padding-bottom:2px;overflow-wrap:anywhere}
+.pzt{grid-column:1;font-size:12px;font-weight:800;color:var(--mut);align-self:center}
+.pzt.tg{color:var(--red)}.pzt.cf{color:#b3261e;text-decoration:underline wavy}
+.pc{border:1px dashed #cfc6b2;border-radius:7px;background:#fff;cursor:pointer;padding:0;min-height:42px}
+.pc.tg{background:#fff1c9;border-color:var(--gold)}.pc.cf{background:#fde3e1}
+.pb{z-index:1;border:0;border-radius:7px;background:#2d6a4f;color:#fff;font:700 12px/1.2 Nunito,sans-serif;padding:4px 6px;cursor:pointer;text-align:left;overflow:hidden;overflow-wrap:anywhere}
+.pb small{display:block;font-weight:600;opacity:.85;font-size:11px}
+.pb.fix{background:#6b7570;cursor:not-allowed}.pb.x{background:#a8325e}
+.pb.cf{box-shadow:inset 0 0 0 3px #ff8a80}
+.pb.sel{outline:3px solid var(--gold);outline-offset:1px}
+.pzbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+@media(max-width:600px){.pb{font-size:11px;padding:3px 4px}.pb small{font-size:10px}.pzag{font-size:10px;overflow-wrap:normal;word-break:keep-all}.pzg{grid-template-columns:38px repeat(5,minmax(0,1fr))}}
+.hubs{margin-top:10px}
+.hub{display:flex;gap:12px;align-items:center}
+.hub .av{flex:none}
+.hub em{font-style:normal;font-weight:600;color:var(--mut);font-size:13px}
+.hub.dn{opacity:.55;cursor:default}
+.hub:disabled{cursor:default;opacity:.55}
+.hubs{grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr))}
+.hub.rp{border-color:#e7a1a8;background:#fff4f4}
+.sm{font:700 15px Nunito,sans-serif;background:#fff;color:var(--ink);border:2px solid var(--line);border-radius:12px;padding:8px 14px;min-height:44px;cursor:pointer}
+/* puzzelblokken */
+.rules{margin:0 0 12px;padding-left:20px;font-size:15px;color:var(--mut)}
+.reply.win{background:#e3f4e8;outline:2px solid #3fa06a}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}
+.pzhost{margin-top:14px}
+.bar .pill{background:var(--ink);color:#fff;border:0}
+.cv{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:3px;max-width:480px;background:#d8cfbd;padding:6px;border-radius:14px}
+.cv button{aspect-ratio:1;border:0;padding:0;background:#efe9dc;border-radius:6px;cursor:pointer}
+.cv button.fx{cursor:default;background:#e6dfd0}
+.cv svg{display:block;width:100%;height:100%}
+.tray{display:flex;flex-wrap:wrap;gap:6px;min-height:52px;padding:8px;border:2px dashed var(--line);border-radius:12px;background:#fff;margin-bottom:12px}
+.dev{font:700 14px Nunito,sans-serif;border:2px solid var(--line);background:#fff;color:var(--ink);border-radius:10px;padding:6px 10px;min-height:40px;cursor:pointer;text-align:left}
+.dev small{display:block;font-weight:600;color:var(--mut);font-size:12px}
+.dev.sel{border-color:var(--gold);background:#fff7e2}
+.dev.pre{background:#eee9de;cursor:default}
+.kast{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px;background:#2b3a33;padding:10px;border-radius:14px}
+.grp{background:#f6f2e8;border-radius:10px;padding:10px;border:0;text-align:left;cursor:pointer;color:var(--ink);font:inherit;display:flex;flex-direction:column;gap:6px;min-height:150px}
+.grp.trip{background:#fde3e1}
+.grp b{font:600 16px Fredoka,Nunito,sans-serif;display:flex;justify-content:space-between;gap:6px}
+.meter{height:8px;border-radius:9px;background:#ddd5c4;overflow:hidden}.meter i{display:block;height:100%;background:#3fa06a}
+.meter i.hi{background:#e0a21a}.meter i.ov{background:var(--red)}
+.watt{font-size:13px;font-weight:700;color:var(--mut)}
+.lot{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:repeat(6,minmax(0,1fr));gap:4px;max-width:440px;aspect-ratio:1;background:#4a5550;padding:8px;border-radius:14px;margin-right:34px}
+.lot .c{border:1px dashed #6c7a73;border-radius:6px;background:#56625c;padding:0;cursor:pointer}
+.car{border:0;border-radius:10px;font:800 12px/1.1 Nunito,sans-serif;color:#fff;cursor:pointer;padding:4px;z-index:1;overflow:hidden;overflow-wrap:anywhere;box-shadow:inset 0 -5px 0 rgba(0,0,0,.18)}
+.car.sel{outline:3px solid var(--gold);outline-offset:1px}
+.exit{position:absolute;right:-32px;top:calc(8px + (100% - 36px)/6*2 + 8px);height:calc((100% - 36px)/6);display:flex;align-items:center;font:800 12px Nunito,sans-serif;color:var(--gold)}
+/* glitter-Tesla: holografische lak + honderden glinsterende deeltjes (canvas) */
+.car.x{position:relative;padding:0;display:grid;place-items:center;color:#5e1342;
+ background:linear-gradient(110deg,#f7c6e4,#fff3c4 18%,#c8f1ff 34%,#e6d3ff 50%,#ffd6ee 66%,#d4f7ff 82%,#f7c6e4);background-size:250% 100%;
+ animation:holo 5s linear infinite;box-shadow:inset 0 -5px 0 rgba(120,40,90,.2),0 0 14px rgba(255,190,230,.75)}
+.car.x canvas{position:absolute;inset:0;width:100%;height:100%;border-radius:inherit;pointer-events:none}
+.car.x span{position:relative;z-index:1;background:rgba(255,255,255,.78);border-radius:6px;padding:2px 6px}
+@keyframes holo{to{background-position:250% 0}}
+.car.nieuw{color:#fff;background:linear-gradient(160deg,#0f2a4d,#2f5f9a 45%,#a9c6ec 52%,#2f5f9a 60%,#0f2a4d);box-shadow:inset 0 -5px 0 rgba(0,0,0,.25),inset 0 2px 0 rgba(255,255,255,.5)}
+.car.nieuw::after{content:"nieuw";display:block;margin-top:3px;font-size:9px;letter-spacing:.5px;color:#f4b731}
+@media (prefers-reduced-motion:reduce){.car.x{animation:none}}
+@media(max-width:600px){.car{font-size:10px}}
+.scenefoto{display:block;width:100%;max-height:360px;object-fit:cover;border-radius:14px;margin:0 0 14px}
+.fl{animation:fall 7s linear infinite}
+@keyframes fall{from{transform:translateY(-20px)}to{transform:translateY(170px)}}
+@media (prefers-reduced-motion:reduce){.fl{animation:none}.stage g{transition:none}}
+</style>
+</head>
+<body>
+
+
+<div class="wrap">
+  <header class="top">
+    <div><h1>Project Kerstborrel</h1><p class="sub">Een kerstavontuur bij ReicHealth</p></div>
+  </header>
+  <div id="stat"></div>
+
+  <div class="stage">
+    <svg id="room" viewBox="0 0 800 360" role="img" aria-label="Het kantoor, dat zich vult met kerstspullen naarmate je verder komt">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1d3a"/><stop offset="1" stop-color="#2d5487"/></linearGradient>
+        <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1ebde"/><stop offset="1" stop-color="#dcd2bf"/></linearGradient>
+        <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9a7350"/><stop offset="1" stop-color="#6b4c31"/></linearGradient>
+        <clipPath id="win"><rect x="48" y="48" width="214" height="154"/></clipPath>
+      </defs>
+      <rect width="800" height="292" fill="url(#wall)"/>
+      <rect y="292" width="800" height="68" fill="url(#floor)"/>
+      <rect y="286" width="800" height="8" fill="#c6b9a1"/>
+      <path d="M0 318H800M0 342H800M140 294V318M380 318V342M610 294V318M260 342V360M700 342V360" stroke="#553b25" stroke-width="1.5" opacity=".45"/>
+
+      <!-- raam -->
+      <rect x="40" y="40" width="230" height="170" rx="6" fill="#fff"/>
+      <g clip-path="url(#win)">
+        <rect x="48" y="48" width="214" height="154" fill="url(#sky)"/>
+        <circle cx="228" cy="80" r="14" fill="#f4f1d8"/>
+        <path d="M48 178Q110 152 170 172T262 166V202H48Z" fill="#e6eef6"/>
+        <path d="M78 176l12-32 12 32ZM212 170l10-28 10 28Z" fill="#163a4f"/>
+        <g id="ts" class="off">
+          <circle cx="120" cy="150" r="6" fill="none" stroke="#bfe9ff" stroke-width="1.5"/>
+          <circle cx="138" cy="134" r="4" fill="none" stroke="#ffd1ec" stroke-width="1.5"/>
+          <circle cx="108" cy="128" r="5" fill="none" stroke="#bfe9ff" stroke-width="1.5"/>
+          <circle cx="150" cy="118" r="3" fill="none" stroke="#fff2b3" stroke-width="1.5"/>
+          <rect x="160" y="150" width="14" height="6" rx="2" fill="#9aa3ad"/>
+          <path d="M118 193q3-17 22-19l14-12h36l16 12q18 2 20 19Z" fill="#f3f1f6"/>
+          <path d="M150 173l10-9h28l10 9Z" fill="#2b3e5c"/>
+          <g fill="#ff5fae"><circle cx="132" cy="186" r="1.6"/><circle cx="168" cy="182" r="1.6"/><circle cx="205" cy="186" r="1.6"/><circle cx="187" cy="188" r="1.6"/></g>
+          <g fill="#f4b731"><circle cx="145" cy="182" r="1.6"/><circle cx="178" cy="185" r="1.6"/><circle cx="214" cy="183" r="1.6"/><circle cx="158" cy="188" r="1.6"/></g>
+          <g fill="#4fd8ff"><circle cx="125" cy="189" r="1.6"/><circle cx="196" cy="181" r="1.6"/><circle cx="160" cy="180" r="1.6"/></g>
+          <circle cx="140" cy="194" r="8" fill="#222"/><circle cx="200" cy="194" r="8" fill="#222"/>
+          <circle cx="140" cy="194" r="3.5" fill="#ff5fae"/><circle cx="200" cy="194" r="3.5" fill="#4fd8ff"/>
+        </g>
+        <g fill="#fff" opacity=".9">
+          <circle class="fl" cx="70" cy="40" r="2"/><circle class="fl" cx="110" cy="30" r="1.6" style="animation-delay:-2s"/>
+          <circle class="fl" cx="150" cy="44" r="2.2" style="animation-delay:-4s"/><circle class="fl" cx="190" cy="34" r="1.5" style="animation-delay:-1s"/>
+          <circle class="fl" cx="236" cy="42" r="2" style="animation-delay:-5s"/><circle class="fl" cx="92" cy="50" r="1.4" style="animation-delay:-3s"/>
+          <circle class="fl" cx="214" cy="28" r="1.8" style="animation-delay:-6s"/>
+        </g>
+      </g>
+      <path d="M155 48V202M48 125H262" stroke="#fff" stroke-width="6"/>
+      <rect x="32" y="208" width="246" height="8" rx="3" fill="#fff"/>
+
+      <!-- radiator + warmte -->
+      <g id="wa" class="off"><rect x="54" y="230" width="202" height="58" rx="16" fill="#ff8a3d" opacity=".2"/>
+        <path d="M100 234q-6-6 0-12t0-12M155 234q-6-6 0-12t0-12M210 234q-6-6 0-12t0-12" fill="none" stroke="#ff7a2f" stroke-width="3" stroke-linecap="round"/></g>
+      <rect x="64" y="238" width="182" height="44" rx="5" fill="#cfd5d8"/>
+      <path d="M80 242v36M96 242v36M112 242v36M128 242v36M144 242v36M160 242v36M176 242v36M192 242v36M208 242v36M224 242v36" stroke="#a7afb4" stroke-width="2"/>
+
+      <!-- deur kantine -->
+      <rect x="650" y="96" width="120" height="196" fill="#7a5a3c"/>
+      <path d="M650 96h60v196h-60Z" fill="#86654480"/>
+      <rect x="644" y="90" width="132" height="202" fill="none" stroke="#fff" stroke-width="6"/>
+      <rect x="680" y="116" width="60" height="44" rx="3" fill="#f6d98b"/>
+      <circle cx="758" cy="200" r="5" fill="#e8d27a"/>
+      <rect x="682" y="176" width="56" height="20" rx="4" fill="#fff"/>
+      <text x="710" y="190" text-anchor="middle" font-size="12" font-weight="700" fill="#17251e" font-family="Nunito,sans-serif">Kantine</text>
+
+      <!-- muur: barst en gat -->
+      <path id="bs" class="off" d="M612 150l8 12-6 10 10 14" fill="none" stroke="#7d705c" stroke-width="2"/>
+      <g id="gt" class="off">
+        <path d="M588 146l14-9 10 10 15-6 6 17-8 12 10 13-15 10-10-6-14 8-8-15 6-12Z" fill="#3a2a1d"/>
+        <path d="M600 160l20 4M604 178l16-2" stroke="#f6d98b" stroke-width="3" opacity=".6"/>
+        <path d="M584 140l-10-8M636 140l10-10M640 196l12 8" stroke="#7d705c" stroke-width="2"/>
+      </g>
+
+      <!-- klok -->
+      <g transform="translate(710 46)"><circle r="24" fill="#fff" stroke="#17251e" stroke-width="3"/>
+        <line id="hh" y2="-12" stroke="#17251e" stroke-width="4" stroke-linecap="round"/>
+        <line id="mh" y2="-18" stroke="#d42a3c" stroke-width="2.5" stroke-linecap="round"/>
+        <circle r="2.5" fill="#17251e"/></g>
+
+      <!-- slinger -->
+      <g id="sl" class="off">
+        <path d="M-10 10q50 30 100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0" fill="none" stroke="#1d6b3e" stroke-width="10" stroke-linecap="round"/>
+        <g fill="#d42a3c"><circle cx="40" cy="30" r="7"/><circle cx="240" cy="30" r="7"/><circle cx="440" cy="30" r="7"/><circle cx="640" cy="30" r="7"/></g>
+        <g fill="#f4b731"><circle cx="140" cy="30" r="7"/><circle cx="340" cy="30" r="7"/><circle cx="540" cy="30" r="7"/></g>
+      </g>
+
+      <!-- lampjes -->
+      <g id="lj" class="off"><g id="ljr">
+        <path d="M300 56Q450 112 600 56" fill="none" stroke="#2a3a30" stroke-width="2"/>
+        <g id="ljb"></g>
+      </g></g>
+
+      <!-- boom -->
+      <g id="bm" class="off">
+        <path d="M340 272h40l-5 20h-30Z" fill="#c0392b"/><path d="M360 272h20l-5 20h-15Z" fill="#9c2c20"/>
+        <rect x="353" y="262" width="14" height="12" fill="#6b4226"/>
+        <path d="M360 188L282 266H438Z" fill="#1f7a43"/><path d="M360 188L438 266H360Z" fill="#165c33"/>
+        <path d="M360 150L292 232H428Z" fill="#228448"/><path d="M360 150L428 232H360Z" fill="#17613a"/>
+        <path d="M360 118L304 190H416Z" fill="#26904f"/><path d="M360 118L416 190H360Z" fill="#1a6a3f"/>
+        <g fill="#d42a3c"><circle cx="330" cy="180" r="6"/><circle cx="392" cy="222" r="6"/><circle cx="318" cy="252" r="6"/><circle cx="372" cy="160" r="5"/></g>
+        <g fill="#f4b731"><circle cx="350" cy="214" r="6"/><circle cx="404" cy="254" r="6"/><circle cx="362" cy="246" r="5"/></g>
+      </g>
+      <g id="pk" class="off"><circle cx="360" cy="110" r="20" fill="#f4b731" opacity=".22"/>
+        <path d="M360 94l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1Z" fill="#f4b731"/></g>
+
+      <!-- hapjes -->
+      <g id="hp" class="off">
+        <path d="M458 246v44M546 246v44" stroke="#5b3d24" stroke-width="6"/>
+        <rect x="442" y="238" width="122" height="10" rx="3" fill="#7a5233"/>
+        <rect x="452" y="230" width="74" height="8" rx="3" fill="#c9965e"/>
+        <path d="M458 230l18-16 14 16Z" fill="#f2c14e"/><path d="M476 214l14 16h5l-14-16Z" fill="#d6a12f"/>
+        <circle cx="468" cy="226" r="2" fill="#d6a12f"/>
+        <path d="M498 230l10-12 16 12Z" fill="#f7d36b"/>
+        <g fill="#8b5a2b"><circle cx="535" cy="232" r="5"/><circle cx="546" cy="233" r="5"/><circle cx="540" cy="225" r="5"/></g>
+        <path d="M552 212h10l-2 24h-6Z" fill="#7a1f55"/>
+      </g>
+
+      <rect id="dk" class="off" width="800" height="360" fill="#05080a" opacity=".62"/>
+      <!-- muziek -->
+      <g id="mz" class="off">
+        <rect x="578" y="244" width="40" height="46" rx="6" fill="#23302a"/>
+        <circle cx="598" cy="258" r="6" fill="#55665c"/><circle cx="598" cy="277" r="9" fill="#55665c"/>
+        <path d="M586 230v-18l14-4v18" fill="none" stroke="#d42a3c" stroke-width="3"/>
+        <circle cx="583" cy="230" r="4" fill="#d42a3c"/><circle cx="597" cy="226" r="4" fill="#d42a3c"/>
+      </g>
+    </svg>
+  </div>
+  <main id="app" class="box" aria-live="polite"></main>
+</div>
+
+<script>
+{
+/* ==========================================================
+   FOTO'S TOEVOEGEN
+   foto:  portretfoto (rond, naast de naam), bijv. foto:'nout.jpg'
+   scene: ludieke scènefoto die op een vast moment in het verhaal
+          verschijnt, bijv. scene:'nout-scene.jpg'
+   Bestanden naast index.html zetten. Leeg laten = er verschijnt
+   geen foto (bij het portret staat dan de emoji).
+   ========================================================== */
+const TEAM={
+  nout:{naam:'Nout',rol:'De grote baas',emoji:'🎩',foto:'',scene:''},
+  karlijn:{naam:'Karlijn',rol:'Interieur, HR & de uren',emoji:'💐',foto:'',scene:''},
+  leon:{naam:'Leon',rol:'Onze E-man',emoji:'💡',foto:'',scene:''},
+  olaf:{naam:'Olaf',rol:'Onze W-man',emoji:'🚵',foto:'',scene:''},
+  duo:{naam:'Olaf & Leon',rol:'Het magische duo',emoji:'🤡',foto:'',scene:''},
+  marcel:{naam:'Marcel',rol:'Projectleider installaties',emoji:'🧀',foto:'',scene:''},
+  wilbert:{naam:'Wilbert',rol:'Toezicht op de bouw',emoji:'📏',foto:'',scene:''},
+  jori:{naam:'Jori',rol:'Projectleider bouwkundig',emoji:'🎁',foto:'',scene:''},
+  hendrik:{naam:'Hendrik',rol:'Projectleider bouwkundig',emoji:'💬',foto:'',scene:''},
+  sander:{naam:'Sander',rol:'Projectleider bouwkundig',emoji:'🏃',foto:'',scene:''},
+  ardin:{naam:'Ari',rol:'Projectleider / engineer W',emoji:'🧗',foto:'',scene:''},
+  romy:{naam:'Romy',rol:'Projectondersteuning',emoji:'🪜',foto:'',scene:''},
+  patrick:{naam:'Patrick',rol:'Collega',emoji:'🙂',foto:'',scene:''},
+  verteller:{naam:'Ondertussen…',rol:'Op kantoor',emoji:'🎄',foto:'',scene:''}
+};
+const KERSTBOODSCHAP='Lieve collega\'s, wat een jaar! Met zo\'n groep toppers, spetters en prachtige zielen kan het alleen maar goed komen met ons. Fijne feestdagen, en op naar een prachtig 2027!';
+const AFZENDER='Ari';
+/* Waar verschijnt welke scènefoto? scène:vraag → collega */
+const SCENEFOTO={'nout:0':'nout','karlijn:0':'karlijn','leon:0':'leon','duo:0':'duo','olaf:0':'olaf','marcel:0':'marcel','wilbert:0':'wilbert','jori:0':'jori','hendrik:1':'hendrik','sander:0':'sander','sander:2':'patrick','ari:0':'ardin','romy:0':'romy'};
+
+const FOCUS=[['W','W-installaties'],['E','E-installaties'],['B','Bouwkundig'],['I','Interieur'],['P','Projectondersteuning']];
+const BG=[['radboud','Komt net van het Radboud','Ex-Radboud','Daar is Olaf vast blij mee.'],['school','Vers van school','Vers van school','Alles is nieuw en spannend.'],['aannemer','Ex-uitvoerder bij een aannemer','Ex-aannemer','Kent de bouwplaats als geen ander.'],['horeca','Zij-instromer uit de horeca','Ex-horeca','Weet hoe je een borrel draait.']];
+const TRAITS=[['Kletskous','Praat makkelijk, en veel.'],['Bourgondiër','Leeft voor een goede kaasplank.'],['Sportief','Fietst, rent of klimt overal heen.'],['Perfectionist','Het moet gewoon goed zijn.'],['Grappenmaker','Hoe flauwer, hoe beter.'],['Planner','Een agenda tot op de minuut.'],['Mensenmens','Oprecht geïnteresseerd in iedereen.']];
+const TODO=[['versiering','Versiering'],['lampjes','Lampjes'],['keuring','Keuring'],['verwarming','Warmte'],['hapjes','Hapjes'],['muziek','Muziek'],['boom','Boom'],['piek','Piek'],['drank','Drankkast'],['nout','Nout']];
+const BORREL=1020, WILBERT=915, WILBERTWEG=960, SANDER=945;
+
+/* De takenlijst: de speler kiest zelf de volgorde. */
+const CORE=['leon','olaf','marcel','hendrik'];
+const HUB=[
+ {k:'leon',t:'Lampjes ophangen',d:'Leon heeft de lampjes. En een telefoon die steeds gaat.'},
+ {k:'olaf',t:'De verwarming aanzetten',d:'Het is 14 graden. Olaf staat bij de thermostaat. Of bij het raam.'},
+ {k:'marcel',t:'De kaasplank',d:'Marcel wil kaas. Maar dan goed.'},
+ {k:'hendrik',t:'Muziek regelen',d:'Hendrik heeft een speaker. Als je Hendrik kunt vinden.'},
+ {k:'wilbert',t:'Lampjes laten keuren',d:'Wilbert keurt alles. Om kwart over drie komt hij sowieso langs, op weg naar huis.',opt:1,show:s=>!s.sd.wilbert&&!s.d.keuring,lock:s=>!s.d.lampjes?'Eerst moeten de lampjes hangen. Om kwart over drie komt Wilbert sowieso langs.':s.t>=WILBERTWEG?'Wilbert is al naar huis.':''}
+];
+const REP=[
+ {k:'stroom',t:'Stroomstoring oplossen',d:'Het is donker op kantoor. Olaf en Leon wijzen naar elkaar.',show:s=>s.f.donker},
+ {k:'olaf2',t:'Toch nog de verwarming aan',d:'Het is nog steeds 14 graden.',show:s=>s.f.koud&&!s.f.donker},
+ {k:'marcelfix',t:'Marcel ompraten',d:'Marcel zit knorrig achter zijn bureau. De kaas ligt nog in de keuken.',show:s=>s.f.marcelboos},
+ {k:'recht',t:'Lampjes alsnog recht hangen',d:'Wilbert heeft ze afgekeurd. Sander heeft vast een waterpas.',show:s=>s.d.lampjes&&!s.d.keuring&&s.sd.wilbert&&s.sd.sander},
+ {k:'speaker',t:'Toch nog muziek',d:'Hendrik is met de speaker naar de bouwplaats.',show:s=>s.f.stil}
+];
+
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=t=>`${Math.floor(t/60)}:${String(t%60).padStart(2,'0')}`;
+const fresh=p=>({scr:'titel',p:p||{naam:'',focus:'',bg:'',tr:[]},t:780,pts:0,d:{},items:[],f:{},fixed:[],sd:{},scene:'nout',st:0,ls:0,p0:0,t0:780,say:null,res:null,pz:null});
+let S=fresh();
+const nm=s=>esc(s.p.naam);
+const fname=s=>FOCUS.find(x=>x[0]==s.p.focus)[1];
+const early=s=>s.t<WILBERT, late=s=>s.t>=WILBERT;
+const tagName=n=>{const[k,v]=n.split(':');return k=='t'?v:k=='f'?FOCUS.find(x=>x[0]==v)[1]:BG.find(x=>x[0]==v)[2]};
+const has=(s,n)=>{const[k,v]=n.split(':');return k=='t'?s.p.tr.includes(v):k=='f'?s.p.focus==v:s.p.bg==v};
+const fix=(s,flag,label)=>{if(s.f[flag]){delete s.f[flag];if(!s.fixed.includes(label))s.fixed.push(label)}};
+const trip=s=>{s.f.donker=1;s.f.trip=1};
+
+/* ===================== SCÈNES =====================
+   Elke scène: 2-3 vragen. De som van de keuzes (s) bepaalt de afloop.
+   Sommige afloop zet een probleem klaar dat later rechtgezet moet worden. */
+const SC={
+nout:{who:'nout',steps:[
+ {text:s=>`<p>Je vindt Nout uiteindelijk in de vergaderruimte: telefoon aan zijn oor, laptop open en vijf agenda's naast elkaar op zijn scherm. Hij gebaart dat je moet gaan zitten.</p><p>Hij rondt het gesprek af en kijkt je aan alsof er even niemand anders bestaat. "Welkom, ${nm(s)}! ${fname(s)}, mooi. Daar heb ik wel een paar projecten voor." Ondertussen typt hij gewoon door.</p>`,
+  c:[{t:`"Wat moet er vandaag allemaal gebeuren?"`,s:1,r:`Nout somt het op, zonder te stoppen met typen: versiering, lampjes, warmte, hapjes, muziek, een boom met piek. "Iedereen heeft een stukje. Jij houdt het overzicht. In welke volgorde, dat mag je zelf weten."`},
+     {t:`"Zal ik later terugkomen? Je hebt het druk."`,r:`"Nee, nee, blijf zitten. Ik heb het altijd druk." Hij klapt de laptop half dicht. Half.`},
+     {t:`"Typ jij nou een mail terwijl je met mij praat?"`,s:1,r:`Nout grijnst. "Twee mails eigenlijk. Maar ik heb alles gehoord wat je zei."`}]},
+ {text:()=>`<p>"Project Kerstborrel dus. Om 17:00 open ik de borrel. Tenminste, als het in mijn agenda past." Hij kijkt naar zijn vijf agenda's en fronst.</p><p>"O, en Wilbert keurt alles. Die begon om zes uur vanochtend, dus rond kwart over drie is hij weg. En Sander komt om kwart voor vier met de boom. Precies om kwart voor vier."</p>`,
+  c:[{t:`"Zal ik de borrel in je agenda zetten?"`,s:1,r:`"Graag. Maar in welke?" Hij lacht. "Vraag Romy maar. Die snapt mijn agenda's beter dan ik."`},
+     {t:`"Ik regel het. Jij hoeft alleen om vijf uur te komen."`,s:1,r:`"Deal." Zijn telefoon gaat alweer. Hij steekt zijn duim op en neemt op.`},
+     {t:`"Ik zie om vijf uur al twee afspraken door elkaar staan."`,need:['t:Planner','f:P'],s:2,r:`Nout stopt voor het eerst met typen. "Jij gaat het hier ver schoppen."`}]}],
+ fin:s=>({pts:s.ls>=2?2:1,txt:`Als je de deur uitloopt, zwaait Nout nog. Met zijn andere hand typt hij door.`})},
+
+karlijn:{who:'karlijn',steps:[
+ {text:s=>`<p>"Hoiii! Jij bent ${nm(s)}! Wat léúk dat je er bent! Waar kom je vandaan? Heb je huisdieren? Hoe drink je je koffie?"</p><p>Achter Karlijn staat de doos met kerstversiering. Ze staat er een beetje voor. Al wippend.</p>`,
+  c:[{t:`Uitgebreid over jezelf vertellen`,s:1,min:10,r:`Karlijn luistert met grote ogen. "Nee! Echt? Wat leuk!" Ze vraagt door. En door.`},
+     {t:`Kort antwoorden en naar de doos wijzen`,r:`"O ja, de doos!" Ze draait zich om… en ziet iemand bij de koffieautomaat. "Ooh, wacht heel even." Even later is ze terug.`},
+     {t:`Meteen een wedervraag stellen`,need:['t:Mensenmens','t:Kletskous'],s:2,r:`Karlijn is even stil van blijdschap. Iemand die terugvraagt!`}]},
+ {text:()=>`<p>"O, en voor ik het vergeet." Karlijn zet haar liefste glimlach op, maar haar stem wordt ineens streng.</p><p>"Heb jij je uren al ingevuld? Ook op je eerste dag, hè. Normaal kom ik op maandag bij iedereen langs, maar voor jou maak ik een uitzondering."</p>`,
+  c:[{t:`"Doe ik meteen!"`,s:1,done:['drank'],r:`Je vult ze in. Karlijn kijkt mee en knikt tevreden. "Zie je? Zo makkelijk is het." Ze tikt op de sleutel van de drankkast in haar zak.`},
+     {t:`"Ik ben hier pas een uur…"`,flag:'uren',r:`"Ook dat uur telt," zegt Karlijn, nog steeds glimlachend. "Ik kom erop terug." Het klinkt gezellig. Het is het niet.`},
+     {t:`"Uren zijn toch iets voor later?"`,s:-1,flag:'uren',r:`Karlijn glimlacht nog breder. Dat is geen goed teken. "We spreken elkaar nog."`}]},
+ {text:()=>`<p>Karlijn trekt de doos open. "Zo! Welke kleuren wil jij?"</p>`,
+  c:[{t:`"Rood en goud. Klassiek."`,s:1,r:`"Klassiek! Mooi!" Ze pakt meteen de rode ballen.`},
+     {t:`"Alles. Zoveel mogelijk."`,r:`"Meer is meer!" Er hangt nu ook een slinger aan de printer.`},
+     {t:`Een kleurenplan voorstellen: rood, goud, een vleugje groen`,need:['f:I'],s:2,item:'Karlijns kleurenplan',r:`"Jij bent van interieur?! Eindelijk!" Binnen vijf minuten hebben jullie een moodboard.`}]}],
+ fin:s=>s.ls>=3?{pts:3,item:'Kerststukje van Karlijn',done:['versiering'],txt:`De slingers hangen prachtig. Karlijn geeft je een zelfgemaakt kerststukje: "Voor op je bureau!" Nu mag jij kiezen wat je als eerste oppakt.`}
+  :{pts:s.ls>=1?2:1,done:['versiering'],txt:`De slingers hangen.${s.f.uren?' Karlijn huppelt weg, maar kijkt nog één keer om. Over je uren is het laatste woord nog niet gezegd.':''} Nu mag jij kiezen wat je als eerste oppakt.`}},
+
+leon:{who:'leon',steps:[
+ {text:()=>`<p>Leon zit achter zijn scherm, met een kluwen kerstlampjes naast zich. "Lampjes? Ja, top, ik help je." Hij staat zelfs al op.</p><p>Dan gaat zijn telefoon. Een aannemer, met een storing.</p>`,
+  c:[{t:`Wachten tot hij klaar is`,min:10,r:`Tien minuten later hangt hij op. "Sorry! Waar waren we?" Hij meent het echt.`},
+     {t:`Alvast zelf de kluwen ontwarren`,s:1,min:10,r:`Als Leon ophangt, ligt er een keurig ontwarde lichtslinger. "Hé, top! Dan kunnen we meteen."`},
+     {t:`De storing samen met hem oplossen`,need:['f:E'],s:2,r:`Twee E-mensen aan één telefoon. Binnen vijf minuten is het opgelost.`}]},
+ {text:()=>`<p>Halverwege de gang roept Marcel: "Leon, kijk jij even naar die schakelaars?" Leon draait zich meteen om. Nee zeggen tegen een vraag zit gewoon niet in hem.</p>`,
+  c:[{t:`Marcel vriendelijk vragen of het na de borrel kan`,s:1,r:`Marcel bromt, maar knikt. Leon kijkt je opgelucht aan.`},
+     {t:`Leon even laten helpen, jij wacht wel`,min:15,r:`Een kwartier later komt Leon terug. "Sorry, het was echt een klein dingetje." Onderweg is hij ook nog even bij Jori geweest.`},
+     {t:`Een lijstje maken: eerst de lampjes, dan Marcel`,need:['t:Planner','f:P'],s:2,r:`Leon kijkt naar het lijstje en ontspant zichtbaar. "Duidelijk. Fijn."`}]},
+ {puzzle:'kast',text:()=>`<p>De lampjes hangen. Leon houdt de stekker omhoog. "Voor de borrel moet er van alles bij: koffie, frituurpan, de speaker van Hendrik. Verdeel jij het even over de groepen? Dan pak ik deze telefoon nog."</p>`,
+  out:(s,r)=>r.win?{s:r.zetten<=2?2:1,min:10,r:`Leon kijkt over je schouder mee. "Netjes. De lampjes op een eigen plek, de cv-pomp apart. Zo hoort het."`}:{min:5,flag:'kort',r:`Leon prikt de stekker van de lampjes in het stopcontact naast de radiator. "Volgens mij zit daar ook de cv-pomp op… ach, het zal wel gaan."`}}],
+ fin:s=>{const base={pts:s.ls>=3?3:s.ls>=1?2:1,done:['lampjes']};
+  if(s.f.kort&&s.d.verwarming)return {...base,fx:trip,txt:`De lampjes gaan aan… en dan: klik. Alles valt uit. De radiatoren, de lampjes, de koffieautomaat. Het is donker op kantoor.`};
+  return {...base,txt:s.ls>=3?`Binnen no-time branden de lampjes. Een tikje scheef, maar Leon is zichtbaar trots.`:`De lampjes branden. Een tikje scheef, maar ze branden.`}}},
+
+duo:{who:'duo',steps:[
+ {text:()=>`<p>Op weg naar de kantine staan Olaf en Leon ineens in de gang, armen over elkaar. "HALT!" zegt Olaf. "Grappenquiz. Wij vertellen de grap, jij kiest de clou."</p><p>Leon: "Waarom is de kerstman zo goed in installaties?"</p>`,
+  c:[{t:`"Hij werkt maar één avond per jaar, dus hij is altijd uitgerust."`,r:`Leon kijkt teleurgesteld. "Nee joh. Hij weet alles van schoorsteenkanalen!"`},
+     {t:`"Hij weet alles van schoorsteenkanalen."`,s:1,r:`"GOED!" Leon geeft je een high five. Olaf knikt waarderend.`},
+     {t:`"Hij heeft een goede leverancier op de Noordpool."`,r:`Olaf: "Bijna. Maar nee: schoorsteenkanalen."`}]},
+ {text:()=>`<p>Olaf: "Ronde twee. Wat is groen, ligt in het bos en klaagt?"</p>`,
+  c:[{t:`"Een kerstboom zonder lampjes."`,r:`"Nee! Een boswielrenner met een lekke band!" Olaf moet er zelf het hardst om lachen.`},
+     {t:`"Een boswielrenner met een lekke band."`,s:1,r:`"JA!" Olaf slaat op zijn knie. "Jij snapt het."`},
+     {t:`"Leon op maandagochtend."`,s:1,r:`Leon: "Hé!" Olaf ligt dubbel. "Fout, maar die rekenen we goed."`}]},
+ {text:()=>`<p>Leon: "Laatste. Waarom gaat een cv-ketel nooit naar de kerstborrel?"</p>`,
+  c:[{t:`"Hij is niet uitgenodigd."`,r:`Olaf schudt zijn hoofd. "Hij staat al de hele dag onder druk. Dat is toch logisch?"`},
+     {t:`"Hij heeft zijn uren nog niet ingevuld."`,r:`Stilte. "Dat is helemaal geen grap," zegt Leon zacht. "Dat is gewoon waar."`},
+     {t:`"Hij staat al de hele dag onder druk."`,s:1,r:`"Onder DRUK!" Olaf en Leon high-fiven. "Die is van ons, maar je had hem goed."`},
+     {t:`Een eigen clou: "Hij is bang dat Wilbert hem afkeurt."`,need:['t:Grappenmaker'],s:2,r:`Stilte. Dan proesten ze het allebei uit. "Die is beter dan de onze."`}]}],
+ fin:s=>s.ls>=3?{pts:3,item:'Gouden Flauwe Grap',txt:`Olaf en Leon buigen diep. "Welkom in het duo." Je ontvangt de Gouden Flauwe Grap.`}
+  :s.ls>=2?{pts:2,txt:`"Je mag erlangs," zegt Olaf. "Maar we houden je in de gaten."`}
+  :{pts:0,flag:'duoboos',txt:`Olaf en Leon kijken elkaar aan en schudden hun hoofd. "Je moet nog veel leren." Je mag erlangs, maar ze zijn een beetje beledigd. Dat ga je nog merken.`}},
+
+olaf:{who:'olaf',steps:[
+ {text:()=>`<p>Het is 14 graden op kantoor. Olaf staat bij de thermostaat en neuriet "lekker genieten"… Dan kijkt hij uit het raam.</p><p>"Nee hè. Kijk dan. Een boswielrenner. In zo'n strak pakje. Op een dinsdag!" Hij drukt zijn neus tegen het glas.</p>`,
+  c:[{t:`Gezellig meekijken`,s:-1,min:10,r:`"Zie je dat pakje? Glimmend!" Jullie kijken. Er komt er nog een langs. En nog een.`},
+     {t:`Vragen wat er mis is met boswielrenners`,r:`Olaf draait zich half om. "Mountainbiken doe je in een gewone broek. Met modder. Niet in zo'n glimmend pakje."`},
+     {t:`"Echte mountainbikers rijden gewoon in een normale broek."`,need:['t:Sportief'],s:2,item:'Mountainbikerit met Olaf',r:`"EINDELIJK iemand die het snapt!" Olaf plant meteen een rit voor zaterdag.`},
+     {t:`"Ik kom zelf net van het Radboud…"`,need:['b:radboud'],s:2,r:`Olaf laat het raam meteen los en slaat een arm om je heen. "Je bent nu veilig."`}]},
+ {text:()=>`<p>Olaf staat eindelijk weer bij de thermostaat. Dan trilt zijn telefoon: de app van het voetbalteam. "Even kijken wie er zaterdag kan…"</p>`,
+  c:[{t:`"Kom op coach, tweede helft! Iedereen naar de thermostaat!"`,s:1,r:`Olaf kijkt op. "Zo praat ik ook tegen mijn team!" De telefoon gaat weg.`},
+     {t:`Wachten tot hij klaar is`,s:-1,min:10,r:`Tien minuten later ken jij de hele opstelling voor zaterdag. Het is nog steeds 14 graden.`},
+     {t:`"Het is hier kouder dan bij het Radboud."`,s:1,r:`Olaf kijkt geschokt. "Dat kán niet. Alles is beter dan het Radboud." Hij draait aan de knop.`}]},
+ {puzzle:'cv',text:()=>`<p>Olaf zet de thermostaat op 21 graden. Er gebeurt niks. "Ah. De installateur heeft de buizen in de technische ruimte nog niet aangesloten." Hij kijkt je aan. "Jij?"</p>`,
+  out:(s,r)=>r.win?{s:r.zetten<=30?2:1,min:10,fx:x=>{x.f.cvok=1},r:`De radiatoren beginnen te tikken. Olaf: "Lekker genieten!"`}:{s:-1,min:10,r:`Olaf haalt zijn schouders op en loopt terug naar het raam. De ketel blijft uit.`}}],
+ fin:s=>{
+  if(!s.f.cvok)return {pts:Math.max(0,s.ls),flag:'koud',txt:`De verwarming doet het nog niet, en het blijft 14 graden. Dit moet later nog rechtgezet worden.`};
+  delete s.f.cvok;
+  const base={pts:s.ls>=3?3:2,done:['verwarming']};
+  if(s.f.kort)return {...base,fx:trip,txt:`De radiatoren worden warm… en dan: klik. Alles valt uit. De lampjes, de radiator, de koffieautomaat. Het is donker op kantoor.`};
+  return {...base,txt:`Binnen tien minuten is het overal lekker warm. Olaf zingt "lekker genieten" door de gang.`}}},
+
+olaf2:{who:'olaf',rep:1,steps:[
+ {text:()=>`<p>Het is nog steeds 14 graden. Olaf staat weer bij het raam. Er komt net weer een boswielrenner langs.</p>`,
+  c:[{t:`De gordijnen dichtdoen`,s:1,r:`Olaf knippert. "Hé!" Maar hij kijkt in elk geval weer naar binnen.`},
+     {t:`Naast hem gaan staan en meekijken`,s:-1,min:10,r:`"Kijk, die heeft zelfs zo'n helm met spiegeltje." Er gaan tien minuten voorbij.`},
+     {t:`"Zaterdag ga ik met je fietsen. Maar alleen als het hier warm is."`,need:['t:Sportief'],s:2,r:`Olaf draait zich razendsnel om. "Afgesproken!"`}]},
+ {puzzle:'cv',text:()=>`<p>"Oké, oké. De verwarming." Olaf loopt mee naar de technische ruimte. "Die buizen hè. Probeer jij het nog eens?"</p>`,
+  out:(s,r)=>r.win?{s:1,min:10,fx:x=>{x.f.cvok=1},r:`De radiatoren tikken. Olaf: "Lekker genieten!"`}:{min:10,r:`Olaf zucht en loopt terug naar het raam.`}}],
+ fin:s=>{if(!s.f.cvok)return {pts:0,txt:`Het blijft koud. Misschien kan iemand anders hier straks nog naar kijken.`};delete s.f.cvok;
+  const o={pts:2,done:['verwarming'],fx:x=>{fix(x,'koud','de verwarming');if(x.f.kort)trip(x)}};
+  return {...o,txt:s.f.kort?`De radiatoren worden warm… en dan: klik. Alles valt uit. Het is donker op kantoor.`:`Eindelijk wordt het warm op kantoor. Olaf: "Lekker genieten."`}}},
+
+stroom:{who:'verteller',rep:1,steps:[
+ {text:()=>`<p>Het is donker en stil op kantoor. Uit de duisternis klinkt Olaf: "Dat is de E."</p><p>Leon, van de andere kant: "Dat is de W."</p>`,
+  c:[{t:`"Rustig. Wat is er als laatste aangezet?"`,s:1,rw:'leon',r:`Olaf: "De verwarming." Leon, heel langzaam: "En de lampjes zitten op het stopcontact naast de radiator… o."`},
+     {t:`Ze het samen laten uitzoeken`,s:-1,min:10,rw:'duo',r:`Tien minuten W tegen E. Niemand wint. Het is nog steeds donker.`},
+     {t:`Meteen naar de groepenkast lopen`,need:['f:E','f:W'],s:2,r:`Met je telefoon als zaklamp vind je de groepenkast. Eén groep staat uit. Je weet precies welke.`}]},
+ {who:'leon',puzzle:'kast',text:()=>`<p>Jullie staan bij de groepenkast. Eén groep is uitgeschakeld. Leon: "Dit moet anders verdeeld worden. Alles moet erop, maar niets mag uitvallen."</p>`,
+  out:(s,r)=>r.win?{s:1,min:10,fx:x=>{x.f.stroomok=1},r:`Klik. Licht. En het blíjft licht. Olaf en Leon kijken elkaar aan: "W én E. Samen."`}:{min:5,r:`Leon zet de groep gewoon weer omhoog. Klik. Licht! Drie seconden lang. Klik. Donker.`}}],
+ fin:s=>{
+  if(!s.f.donker)return {pts:1,txt:`Het licht is terug, maar de verwarming staat uit. Dat moet nog rechtgezet worden.`};
+  if(s.f.stroomok)return {pts:s.ls>=2?2:1,fx:x=>{fix(x,'donker','de stroomstoring');delete x.f.kort;delete x.f.stroomok},txt:`Licht én warmte. Olaf en Leon geven elkaar een high five, alsof het hun eigen idee was.`};
+  return {pts:0,txt:`Er brandt alleen één bouwlamp. Olaf: "Sfeervol." Leon: "Ik kijk er straks nog even naar." De storing is nog niet opgelost.`}}},
+
+marcel:{who:'marcel',steps:[
+ {text:()=>`<p>In de keuken staat Marcel bij een berg kaas. "Ik wil kaas," zegt hij plechtig. "Maar dan goed. Jong, belegen of oud?"</p>`,
+  c:[{t:`"Belegen. Daar kun je niet mee misgaan."`,s:1,r:`"Belegen…" Marcel knikt langzaam. "Verstandig. Maar dan wélke belegen?"`},
+     {t:`"Maakt mij niet uit."`,s:-1,r:`Marcel kijkt je knorrig aan. "Het maakt altijd uit."`},
+     {t:`"Verkoopt u ook kussentjes?"`,s:1,item:'Geheim kussentje',r:`Marcels gezicht klaart helemaal op. "Kussentjes! Nee… maar voor jou maak ik een uitzondering." Hij overhandigt je plechtig een kussentje.`},
+     {t:`"Alle drie. En dan proeven welke het best is."`,need:['t:Bourgondiër','b:horeca'],s:2,r:`Marcel kijkt je aan alsof iemand hem eindelijk begrijpt. Jullie proeven. En nog eens.`}]},
+ {text:()=>`<p>Marcel pakt een rolmaat. "Blokjes van anderhalve of twee centimeter? En de druiven: in een rij of in een cirkel?" Hij meet een druif.</p>`,
+  c:[{t:`"Marcel. Hoofdlijnen: kaas, worst, klaar."`,s:1,r:`Marcel bromt. "Hoofdlijnen… pff." Maar hij legt de rolmaat wel weg.`},
+     {t:`De kaasschaaf pakken en zelf maar snijden`,s:-2,r:`Marcel kijkt naar jouw blokjes. Ze zijn niet even groot. Hij zegt niets. Dat is erger.`},
+     {t:`Samen een plattegrond van de plank tekenen`,need:['t:Perfectionist'],s:1,min:15,r:`Twee detailmensen aan één tekening. Het wordt een meesterwerk, inclusief maatvoering.`}]},
+ {text:()=>`<p>Marcel doet een stap achteruit en kijkt naar de plank. "Wat mist er nog?"</p>`,
+  c:[{t:`"Bitterballen."`,s:1,item:'Schaal bitterballen',r:`Marcel knikt. Heel even zie je een glimlach. Er verschijnt een schaal bitterballen.`},
+     {t:`"Niks. Hij is perfect."`,s:1,r:`Marcel probeert knorrig te kijken, maar het lukt niet. Hij is stiekem apetrots.`},
+     {t:`"Misschien wat groente?"`,s:-1,r:`"Groente." Marcel kijkt je lang aan. "Op een borrel."`}]}],
+ fin:s=>s.ls<=-2?{pts:0,flag:'marcelboos',txt:`Marcel legt de kaasschaaf neer. "Weet je wat? Doe het dan zelf maar." Hij loopt knorrig naar zijn bureau. De kaas ligt er nog. Onaangesneden.`}
+  :{pts:s.ls>=3?3:s.ls>=1?2:1,done:['hapjes'],txt:(s.ls>=3?`De mooiste kaasplank die ReicHealth ooit heeft gezien. `:`De kaasplank staat. `)+`Marcel: "En alweer verlaat een tevreden klant het pand."`}},
+
+marcelfix:{who:'marcel',rep:1,steps:[
+ {text:()=>`<p>Marcel zit achter zijn bureau, armen over elkaar. De kaas ligt nog in de keuken.</p><p>"Wat?"</p>`,
+  c:[{t:`"Sorry, Marcel. Jij weet veel meer van kaas dan ik."`,s:1,r:`Marcel bromt. Maar zijn armen gaan een klein stukje omlaag.`},
+     {t:`"Kom op, het is maar kaas."`,s:-2,r:`"Máár kaas?" Marcel draait zijn stoel van je weg.`},
+     {t:`"Ik heb een oude Goudse gevonden. 48 maanden."`,need:['t:Bourgondiër','b:horeca'],s:2,r:`Marcel draait zich langzaam om. "Achtenveertig?"`},
+     {t:`Jori erbij halen`,when:s=>s.sd.jori,s:2,rw:'jori',r:`Voor één keer is iets naar zich toetrekken precies goed. Jori legt een hand op Marcels schouder en zegt iets over oude kaas. Marcel ontdooit zichtbaar.`}]},
+ {text:()=>`<p>Marcel staat op. Langzaam. "En wie bepaalt de blokjes?"</p>`,
+  c:[{t:`"Jij natuurlijk."`,s:1,r:`Marcel knikt tevreden en pakt zijn rolmaat.`},
+     {t:`"Ik. Ik heb ook een rolmaat."`,s:-1,r:`Marcel kijkt naar je rolmaat. "Dat is een rolmaat van de bouwmarkt."`},
+     {t:`"Jij de details, ik de hoofdlijnen."`,s:1,r:`"Dat is eerlijk," zegt Marcel. Hij lijkt het bijna een goed idee te vinden.`}]}],
+ fin:s=>s.ls>=1?{pts:2,done:['hapjes'],fx:x=>fix(x,'marcelboos','Marcels kaasplank'),txt:`Marcel staat weer in de keuken. Tien minuten later is er een plank. "En alweer verlaat een tevreden klant het pand."`}
+  :{pts:0,txt:`Marcel blijft zitten. Misschien later nog eens proberen. Of iemand anders sturen.`}},
+
+wilbert:{who:'wilbert',steps:[
+ {text:s=>early(s)
+  ?`<p>Wilbert komt binnen, met een glas cassis in de ene hand en een rolmaat in de andere. Hij kijkt naar de lampjes. Lang.</p><p>"Wie heeft die opgehangen? Die hangen drie centimeter uit het lood. Zo gaat dat op de bouw ook niet."</p>`
+  :`<p>Het is ${fmt(s.t)}. Op weg naar huis komt Wilbert nog even langs, jas al aan. Hij begon vanochtend om zes uur.</p><p>Toch kijkt hij nog even naar de lampjes. "Drie centimeter uit het lood. Maar ik ben eigenlijk al weg."</p>`,
+  c:[{t:`"Het is maar een borrel, Wilbert."`,when:early,s:-1,r:`Wilbert kijkt je aan. Heel lang. Hij zegt niets. Je hoort de klok tikken.`},
+     {t:`Vragen hoe het wél moet`,when:early,s:1,r:`Wilbert legt het kort uit: waterpas, gelijke tussenafstand, en "niet aan de sprinklerleiding".`},
+     {t:`Een verhaal van de bouwplaats vertellen`,when:early,need:['b:aannemer'],s:2,r:`Wilbert grinnikt. "Ja, zo gaat dat op de bouw." Je hebt zijn respect.`},
+     {t:`Hem een vers glas cassis brengen`,s:1,r:s=>early(s)?`Wilbert neemt een slok. Zijn schouders zakken. "Met cassis gaat alles beter."`:`Wilbert twijfelt… en hangt zijn jas weer op. "Tien minuutjes dan. Met cassis gaat alles beter."`},
+     {t:`Je eigen laserwaterpas tevoorschijn halen`,need:['t:Perfectionist'],s:2,r:`Wilbert zet zijn glas neer. "Een laser. Eindelijk iemand die het snapt."`},
+     {t:`Hem gewoon naar huis laten gaan`,when:late,end:1,r:`"Fijne borrel," zegt Wilbert, en weg is hij. De lampjes blijven scheef hangen. Dat moet straks iemand anders oplossen.`}]},
+ {text:()=>`<p>Samen staan jullie bij de lampjes. Wilbert houdt zijn rolmaat omhoog. "Hoeveel ruimte tussen de lampjes?"</p>`,
+  c:[{t:`"Twintig centimeter. Overal gelijk."`,s:1,r:`Wilbert knikt kort. "Goed antwoord."`},
+     {t:`"Gewoon op het oog."`,s:-1,r:`Wilbert zucht diep. Zo diep dat de slinger ervan beweegt.`},
+     {t:`Met de laser uitlijnen`,need:['t:Perfectionist'],s:2,r:`Een rode lijn over de hele muur. Wilbert is zichtbaar ontroerd.`},
+     {t:`Vragen of hij het even voordoet`,s:1,min:10,r:`Wilbert doet het voor. Kort, snel en goed. Daarna mag jij.`}]}],
+ fin:s=>s.ls>=3?{pts:3,min:10,done:['keuring'],txt:`De lampjes hangen kaarsrecht. Wilbert: "Zo. Zo hoort het." Uit zijn mond is dat een compliment.`}
+  :s.ls>=1?{pts:2,min:15,done:['keuring'],txt:`Na wat bijstellen knikt Wilbert. "Goedgekeurd." Hij pakt zijn jas.`}
+  :{pts:0,txt:`Wilbert schudt zijn hoofd en pakt zijn jas. "Volgende keer beter." De lampjes blijven scheef. Iemand anders zal ze recht moeten hangen.`}},
+
+wilbertleeg:{who:'wilbert',steps:[
+ {text:s=>`<p>Het is ${fmt(s.t)}. Wilbert staat in de deuropening, jas aan, glas cassis nog in de hand. "Ik zou de lampjes keuren. Maar er hangen helemaal geen lampjes."</p>`,
+  c:[{t:`"Sorry, die komen nog!"`,min:0,r:`Wilbert knikt. "Dan keur ik het af. Iemand anders mag ze straks recht hangen." En weg is hij.`},
+     {t:`"Kun je niet nog heel even blijven?"`,min:0,r:`"Ik ben er sinds zes uur vanochtend." Hij drinkt zijn cassis op, zet het glas neer en vertrekt. Afgekeurd.`}]}],
+ fin:s=>({pts:0,min:0,fx:x=>{x.sd.wilbert=1},txt:`Wilbert is naar huis. De lampjes moeten straks nog door iemand anders recht gehangen worden.`})},
+
+recht:{who:'sander',rep:1,steps:[
+ {text:()=>`<p>Sander bekijkt de lampjes en schudt zijn hoofd. "Drie centimeter uit het lood. Wilbert had gelijk." Hij pakt een waterpas uit zijn tas.</p>`,
+  c:[{t:`"Zullen we het samen doen?"`,s:1,min:10,r:`Sander houdt de waterpas, jij hangt. Tien minuten later klopt alles.`},
+     {t:`"Ach, scheef is ook gezellig."`,s:-1,r:`Sander kijkt je aan. "Dat staat niet in de planning."`},
+     {t:`Met je eigen laserwaterpas uitlijnen`,need:['t:Perfectionist'],s:2,min:5,r:`Een rode lijn over de muur. Sander knikt. Dat is bij hem bijna een knuffel.`}]}],
+ fin:s=>s.ls>=1?{pts:2,done:['keuring'],txt:`De lampjes hangen kaarsrecht. Wilbert zou trots zijn, als hij er nog was.`}:{pts:0,txt:`De lampjes blijven scheef hangen.`}},
+
+jori:{who:'jori',steps:[
+ {text:()=>`<p>Onderweg loop je Jori tegen het lijf, met een grote tas vol zelfgemaakte kerstcadeautjes.</p><p>"Ooh, ben jij met de borrel bezig? Laat mij maar helpen! Ik doe de boom wel. En de muziek. En de hapjes nog een keer, voor de zekerheid…" Haar lijstje groeit terwijl ze praat.</p>`,
+  c:[{t:`"Graag! Doe jij alles maar."`,s:-2,r:`Jori's ogen beginnen te glimmen. Ze schrijft nog drie dingen op haar lijstje.`},
+     {t:`"Lief! Wat zou jij zelf het leukste vinden?"`,s:1,r:`Jori denkt na. "Eigenlijk… alles?" Ze lacht. "Maar de cadeautjes uitdelen, misschien."`},
+     {t:`Eerst vragen hoe het met háár gaat`,need:['t:Mensenmens'],s:2,r:`Jori is even stil. Dat vraagt bijna niemand aan haar. Ze gaat zitten.`}]},
+ {text:()=>`<p>Jori heeft inmiddels drie dingen in haar handen: een slinger, de kaasschaaf en een verlengsnoer. "Dit doe ik ook nog wel even."</p>`,
+  c:[{t:`Eén ding laten houden, de rest vriendelijk terugpakken`,s:1,r:`Jori houdt de slinger vast. Ze kijkt naar haar handen. Er is ruimte. Dat voelt raar.`},
+     {t:`Haar alles laten doen`,s:-1,r:`Jori rent weg. Je ziet haar nog drie keer voorbijkomen, steeds met iets anders.`},
+     {t:`Een takenlijst maken: iedereen precies één taak`,need:['t:Planner','f:P'],s:2,r:`Jori krijgt er één. Eén! Ze kijkt er verbaasd naar, en ontspant dan zichtbaar.`}]},
+ {text:s=>`<p>Jori staat ineens met lege handen. Een beetje onwennig. "En wat doe ik nu?"</p>${s.f.marcelboos?'<p>Vanaf zijn bureau kijkt Marcel nog steeds knorrig naar de onaangesneden kaas.</p>':''}`,
+  c:[{t:`"Jij pakt een borreltje. Je hebt het verdiend."`,s:2,r:`"…Een borreltje? Nou, vooruit dan." Ze glimlacht en loopt naar de kantine.`},
+     {t:`"Misschien kun je alvast je cadeautjes uitdelen?"`,s:1,r:`Jori straalt. Dit is haar favoriete moment van het jaar.`},
+     {t:`"Wil jij Marcel ompraten? Ik heb het bij hem verpest."`,when:s=>s.f.marcelboos,s:2,r:`Voor één keer is iets naar zich toetrekken precies goed. Jori loopt naar Marcel, legt een hand op zijn schouder en zegt iets over oude kaas. Vijf minuten later staan ze samen te snijden. Marcel bromt: "En alweer verlaat een tevreden klant het pand."`,done:['hapjes'],fx:s=>fix(s,'marcelboos','Marcels kaasplank')}]}],
+ fin:s=>s.ls>=3?{pts:3,item:'Zelfgemaakt cadeautje van Jori',txt:`Jori geeft je een zelfgemaakt cadeautje en heft haar glas. Voor het eerst vandaag zit ze even.`}
+  :s.ls>=1?{pts:2,item:'Zelfgemaakt cadeautje van Jori',txt:`Jori geeft je een zelfgemaakt cadeautje. Ze heeft het nog steeds druk, maar wel een beetje minder.`}
+  :{pts:0,flag:'jorivol',txt:`Jori rent rond met zes taken tegelijk. Het is ontzettend lief, maar ze heeft nog geen borreltje gehad.`}},
+
+hendrik:{who:'hendrik',steps:[
+ {who:'verteller',text:()=>`<p>Voor de muziek heb je de speaker van Hendrik nodig. Hendrik is vandaag… misschien op kantoor?</p><p>Zijn jas hangt er. Zijn koffie is nog warm. Maar waar is Hendrik?</p>`,
+  c:[{t:`Bij de koffieautomaat kijken`,s:1,r:`Bingo. Hendrik staat bij de koffieautomaat, in gesprek met de monteur. Over de koffieautomaat. En over zijn vakantie.`},
+     {t:`Hem bellen`,min:20,r:`Hij neemt op. "Ik ben er over tien minuten!" Het worden er twintig. Hij stond gewoon bij de koffieautomaat.`},
+     {t:`Nout vragen`,s:1,rw:'nout',r:`Nout kijkt niet op van zijn scherm, maar weet het meteen: "Koffieautomaat. Speaker zit in zijn tas. Hij heeft het over Texel."`}]},
+ {text:()=>`<p>"Hé! Jij bent de nieuwe! Leuk, leuk. Weet je, toen ik hier net begon… nou ja, dat is ook een mooi verhaal. Maar eerst moet je horen wat de monteur net vertelde over Texel."</p>`,
+  c:[{t:`Vragen hoe het was op Texel`,s:-1,min:15,r:`Fout. Heel fout. Hij vertelt het hele verhaal. Inclusief de veerboot. Twee keer.`},
+     {t:`Knikken en glimlachen`,min:10,r:`Je knikt. Hij praat. Je knikt. De monteur knikt ook, met een blik van "help".`},
+     {t:`Terugkletsen. Harder. Langer.`,need:['t:Kletskous'],s:2,item:'Het respect van Hendrik',r:`Een kwartier lang praten jullie tegelijk. Hendrik kijkt je aan met diep respect.`},
+     {t:`Aantekeningen maken alsof het een hoorcollege is`,need:['b:school'],s:2,r:`Hendrik ziet je schrijven en voelt zich een gastdocent. Hij vat het samen in vijf minuten.`}]},
+ {text:()=>`<p>Hendrik haalt even adem. Heel even. Dit is je kans.</p>`,
+  c:[{t:`"Mag ik je speaker lenen voor de borrel?"`,s:1,r:`"O, natuurlijk! Hier." Hij geeft hem aan je, en praat gewoon verder.`},
+     {t:`Stiekem de speaker uit zijn tas pakken`,s:-2,r:`Je hand zit al in de tas als Hendrik zich omdraait. "Ho! Die heb ik zo nodig op de bouwplaats." Hij ritst de tas dicht.`},
+     {t:`"En wat vind jij eigenlijk van kozijnen?"`,s:-1,min:20,r:`Twintig minuten. Je wist dat dit zou gebeuren. Je deed het toch.`}]}],
+ fin:s=>s.ls<=-2?{pts:0,flag:'stil',txt:`Hendrik vertrekt naar de bouwplaats. Met de speaker in zijn tas. Er is nog geen muziek voor de borrel.`}
+  :{pts:s.ls>=2?3:s.ls>=0?2:1,done:['muziek'],txt:s.ls>=2?`Je hebt de speaker. En Hendrik zegt iets wat nog nooit is gebeurd bij ReicHealth: "Nou, ik moet weer eens verder."`:`Je hebt de speaker. Achter je hoor je Hendrik nog steeds over Texel.`}},
+
+speaker:{who:'verteller',rep:1,steps:[
+ {text:()=>`<p>Hendrik is met de speaker naar de bouwplaats. Zonder muziek geen borrel. Wat nu?</p>`,
+  c:[{t:`Hendrik bellen en sorry zeggen`,s:1,min:15,rw:'hendrik',r:`Hendrik vindt het helemaal niet erg. Hij praat nog tien minuten over Texel en belooft dan de speaker terug te brengen. Hij is er verrassend snel.`},
+     {t:`Romy vragen of zij iets weet`,s:1,rw:'romy',r:`Romy haalt een speaker uit haar tas. "Altijd een reserve. Familie-etentjes, weet je."`},
+     {t:`Dan maar muziek van je telefoon`,r:`Het klinkt als een radio in een blikje. Maar het is muziek.`}]},
+ {who:'romy',text:()=>`<p>Romy komt erbij staan. "Wat wordt de eerste plaat?"</p>`,
+  c:[{t:`"Iets om op te dansen."`,s:1,r:`Romy grijnst. "Goed antwoord."`},
+     {t:`"Kerstmuziek, natuurlijk."`,s:1,r:`"Klassiek," zegt Romy. "Kan ik mee leven."`},
+     {t:`De jingle van De Mop van Ari, op repeat`,r:`Olaf en Leon zijn er heel blij mee. De rest wat minder.`}]}],
+ fin:s=>({pts:s.ls>=2?2:1,done:['muziek'],fx:x=>fix(x,'stil','de muziek'),txt:`Er is muziek. De borrel kan straks niet meer stuk.`})},
+
+sander:{who:'sander',lin:1,steps:[
+ {puzzle:'park',text:s=>`<p>${s.t>=SANDER?'Om precies kwart voor vier':'Precies op het afgesproken moment'} rijdt Sander de parkeerplaats op, met de kerstboom op het dak. Maar zijn Tesla is… anders. Er zit glitter op. Overal. Een bellenblaasmachine op het dak blaast bellen over de parkeerplaats, en achter het raam liggen Olaf en Leon dubbel.</p><p>Alleen: de parkeerplaats staat vol en Sander staat klem. Hij draait zijn raampje open. "Kun jij de rest even opzij schuiven? Ik heb uitgerekend dat het in acht zetten kan."</p>`,
+  out:(s,r)=>r.win?{s:r.zetten<=8?2:1,min:5,r:`Sander rijdt de Tesla tot vlak voor de deur en stapt uit, onverstoorbaar. "Ik heb de boom. Zoals gepland."`}:{min:20,r:`Sander belt de aannemer om zijn bus te verplaatsen. Twintig minuten later staat hij alsnog bij de deur. "Niet volgens planning."`}},
+ {text:()=>`<p>Glitter. Bellen. Discolichtjes in de velgen. Sander kijkt je aan alsof er niets bijzonders aan de hand is.</p>`,
+  c:[{t:`Hem complimenteren met de nieuwe look van zijn auto`,s:1,r:`"Welke look?" Sander kijkt achterom. Hij ziet het echt niet. Of hij doet alsof. Bij Sander weet je dat nooit.`},
+     {t:`Olaf en Leon verraden`,s:1,r:`"Ik weet het," zegt Sander rustig. "Ik had ingepland dat ze dit vandaag zouden doen. Ze zijn zelfs vijf minuten later dan verwacht."`},
+     {t:`Agenda's naast elkaar leggen`,need:['t:Planner'],s:2,r:`Allebei tot op de minuut gevuld. Sander kijkt je aan met iets wat op ontroering lijkt.`}]},
+ {text:s=>`<p>De boom moet nog naar binnen. Patrick houdt alvast de deur open. ${s.f.duoboos?'Olaf en Leon kijken demonstratief de andere kant op. "Wij? Wij weten niks van grappen. Of van bomen."':'Olaf en Leon staan al klaar om te helpen dragen.'}</p><p>Sander kijkt naar je lijstje. ${s.d.keuring?'"Ziet er goed uit."':s.d.lampjes?'"Ik zie dat de lampjes nog niet gekeurd zijn."':'"Hangen de lampjes al?"'}</p>`,
+  c:[{t:`"Kun jij de lampjes nog recht hangen?"`,when:s=>s.d.lampjes&&!s.d.keuring&&s.sd.wilbert,s:1,done:['keuring'],r:`Sander haalt een waterpas uit zijn kofferbak (natuurlijk heeft hij die bij zich) en hangt de lampjes kaarsrecht. "Klaar. Volgens planning."`},
+     {t:`Olaf en Leon een herkansing vragen: "Wat zegt de kerstboom tegen de elektricien? Pas op, piekspanning."`,when:s=>s.f.duoboos,s:1,fx:s=>fix(s,'duoboos','de vriendschap met Olaf en Leon'),r:`Stilte. Dan begint Leon te grinniken. Olaf ook. "PIEKspanning." Ze pakken samen de boom. Het duo is weer blij.`},
+     {t:`Dan draag je de boom zelf maar`,when:s=>s.f.duoboos,min:15,rw:'patrick',r:`De boom is zwaar. Patrick laat de deur los en pakt de andere kant. Samen krijgen jullie hem naar binnen.`},
+     {t:`"Alles loopt volgens planning."`,when:s=>!s.f.duoboos,s:1,r:`Sander knikt goedkeurend. Dat is bij hem ongeveer hetzelfde als een knuffel.`},
+     {t:`Samen met de boom naar binnen hardlopen`,need:['t:Sportief'],s:2,r:`In een keurig tempo van 5:15 per kilometer rennen jullie de boom naar binnen, langs Patrick.`}]}],
+ fin:s=>({pts:s.ls>=3?3:2,done:['boom'],txt:`De boom staat binnen. Buiten blaast de Tesla nog vrolijk bellen over de parkeerplaats.`})},
+
+ari:{who:'ardin',lin:1,steps:[
+ {text:s=>s.f.duoboos
+  ?`<p>Ari fietst letterlijk het kantoor binnen. Normaal zingen Olaf en Leon dan "De Mop van Ari", maar vandaag zijn ze nog beledigd en zeggen ze niks. Ari kijkt verbaasd om zich heen.</p><p>"Verlengsnoer nodig voor de boom? Die ligt bovenop de hoge kast." Hij klimt er al tegenop, als een echte boulderaar.</p>`
+  :`<p>Ineens zingen Olaf en Leon uit volle borst: "De Mop van Ariiii!"</p><p>Ari fietst letterlijk het kantoor binnen. "Verlengsnoer nodig voor de boom? Die ligt bovenop de hoge kast." Voor je iets kunt zeggen, klimt hij er al tegenop, als een echte boulderaar.</p>`,
+  c:[{t:`Applaudisseren`,s:1,r:`Ari zwaait vanaf de kast en springt soepel naar beneden.`},
+     {t:`"Mooie billen trouwens, Ari."`,s:1,flag:'billen',r:`"DE BESTE VAN REICHEALTH!" roept iemand vanaf de gang. Ari poseert even. Hij kan er prima tegen.`},
+     {t:`Een wedstrijdje: wie is eerst bij het snoer?`,need:['t:Sportief'],s:2,item:'Boulderafspraak met Ari',r:`Je verliest. Natuurlijk verlies je. Maar Ari neemt je in januari mee boulderen.`}]},
+ {text:s=>{const p=[];if(s.f.donker)p.push('het is nog steeds donker');if(s.f.koud)p.push('het is nog steeds 14 graden');
+   return p.length?`<p>Ari kijkt om zich heen en fronst: ${p.join(' en ')}. "Hè? Wat is hier gebeurd?"</p>`:`<p>Ari heeft het verlengsnoer in zijn handen. "Waar moet hij heen?"</p>`},
+  c:[{t:`"Kun jij even naar de installatie kijken?"`,when:s=>s.f.donker||s.f.koud,s:1,min:10,done:['verwarming'],fx:s=>{fix(s,'donker','de stroomstoring');fix(s,'koud','de verwarming');delete s.f.kort},r:s=>s.f.donker?`Ari loopt naar de groepenkast, kijkt twee seconden en zet de lampjes op een andere groep. Daarna draait hij aan de thermostaat. Licht én warmte. "Zo. Installatietechniek."`:`Ari loopt naar de technische ruimte, kijkt twee seconden naar de buizen en draait aan een paar kranen. Binnen tien minuten is het warm. "Zo. Installatietechniek."`},
+     {t:`Samen met Ari alles nalopen`,when:s=>s.f.donker||s.f.koud,need:['f:W','f:E'],s:2,min:5,done:['verwarming'],fx:s=>{fix(s,'donker','de stroomstoring');fix(s,'koud','de verwarming');delete s.f.kort},r:`Binnen vijf minuten hebben jullie het gevonden en opgelost. Olaf noemt jullie voortaan "de installatietweeling".`},
+     {t:`"Naar de boom, graag."`,when:s=>!s.f.donker&&!s.f.koud,s:1,r:`Ari legt het snoer netjes langs de plint. Zonder struikelgevaar.`},
+     {t:`"Blijf daar nog even, mooi uitzicht."`,r:`Ari blijft zitten. Het duurt even voor het snoer er is.`,min:10}]}],
+ fin:s=>({pts:s.ls>=3?3:s.ls>=1?2:1,txt:(s.f.donker||s.f.koud)?`Ari fietst weer weg. Het probleem met de installatie is er nog steeds.`:`De boom heeft stroom. Ari fietst weer weg, op zoek naar de volgende kast om te beklimmen.`})},
+
+romy:{who:'romy',lin:1,steps:[
+ {text:()=>`<p>De boom staat. Alleen de piek moet er nog in, en de boom is drie meter hoog. De ladder wiebelt.</p><p>Romy kijkt op van haar scherm, met daarop de planning die vandaag stiekem alles bij elkaar hield. Eigenlijk wilde ze vanavond lekker met haar vriend op de bank liggen.</p>`,
+  c:[{t:`De piek er vanaf de grond in proberen te gooien`,s:-1,r:`Mis. En nog een keer mis. Romy staat op. "Geef maar hier."`},
+     {t:`"Romy, jij bent toch zo'n klimmer?"`,s:1,r:`Je hebt je zin nog niet af, of ze staat al op de ladder.`},
+     {t:`Zelf de ladder op`,r:`De ladder wiebelt. Jij wiebelt. Romy: "Aan de kant." Ze neemt het over.`},
+     {t:`Samen even de planning afstrepen`,need:['f:P','b:school'],s:2,r:`Jullie strepen alles af. Romy is zo blij met een medeplanner dat ze de ladder op springt.`}]},
+ {text:()=>`<p>Romy staat bovenaan de ladder, piek in de hand. "Recht, of een beetje schuin?"</p>`,
+  c:[{t:`"Recht. Anders komt Wilbert terug."`,s:1,r:`Romy lacht. "Goed punt." De piek staat kaarsrecht.`},
+     {t:`"Een beetje schuin. Karakter."`,s:1,r:`"Karakter," zegt Romy. "Mooi woord." De piek staat een tikje schuin. Het is perfect.`},
+     {t:`"Maakt niet uit, kom maar naar beneden."`,r:`Romy zet de piek erin zonder te kijken. Hij staat toevallig precies goed.`}]},
+ {text:s=>s.d.muziek?`<p>Romy springt van de ladder en pakt de speaker. "Lekker op de bank liggen kan morgen ook. Nu: DANSEN."</p>`:`<p>Romy springt van de ladder. "En de muziek?" Ze kijkt rond. Er is nog geen speaker te bekennen.</p>`,
+  c:[{t:`Meedansen`,when:s=>s.d.muziek,s:2,r:`De eerste beat valt. Romy is niet meer van de dansvloer te slaan. Zelfs Marcel tikt mee met zijn voet. Een beetje.`},
+     {t:`Nog even de kaasplank checken`,when:s=>s.d.muziek,r:`Romy danst gewoon zonder je verder. Ze heeft geen publiek nodig.`},
+     {t:`Romy vragen of zij iets weet`,when:s=>!s.d.muziek,s:1,done:['muziek'],fx:s=>fix(s,'stil','de muziek'),r:`Romy haalt een speaker uit haar tas. "Altijd een reserve. Familie-etentjes, weet je." Ze zet meteen een plaatje op.`},
+     {t:`"Dat regel ik zo nog wel."`,when:s=>!s.d.muziek,r:`Romy trekt een wenkbrauw op. "Oké. Ik hou je eraan."`}]}],
+ fin:s=>({pts:s.ls>=3?3:s.ls>=1?2:1,done:['piek'],txt:s.d.muziek?`De piek staat, de muziek staat aan en Romy heeft het feest alvast geopend.`:`De piek staat. Muziek is er nog niet.`})},
+
+uren:{who:'karlijn',lin:1,steps:[
+ {text:()=>`<p>Om kwart voor vijf staat Karlijn ineens naast je. Glimlach. In haar hand: de sleutel van de drankkast.</p><p>"Uren?"</p>`,
+  c:[{t:`"Ik vul ze nu meteen in!"`,s:1,r:`"Kijk eens aan." Karlijn gaat naast je staan. Héél dichtbij.`},
+     {t:`"Ik heb vandaag alleen maar aan de borrel gewerkt…"`,s:1,r:`"Dan schrijf je dat op Project Kerstborrel," zegt Karlijn. "Dat projectnummer heb ik speciaal voor jou aangemaakt."`},
+     {t:`"Kan het morgen?"`,s:-2,r:`Karlijns glimlach blijft precies hetzelfde. De sleutel gaat terug in haar zak.`}]},
+ {text:()=>`<p>De urenregistratie staat open. Karlijn kijkt mee over je schouder. "En? Hoeveel uur?"</p>`,
+  c:[{t:`Gewoon eerlijk invullen wat je gedaan hebt`,s:1,r:`Karlijn knikt. "Zie je, zo moeilijk is het niet."`},
+     {t:`Een beetje naar boven afronden, het was zwaar werk`,r:`Karlijn tuurt naar je scherm. "Vier uur voor één slinger?" Ze laat het gaan. Deze keer.`},
+     {t:`Een keurige uitsplitsing per collega`,need:['t:Planner','f:P','t:Perfectionist'],s:2,r:`Karlijn print het uit en hangt het op het prikbord. Als voorbeeld voor de rest.`},
+     {t:`"Wat is eigenlijk het verschil tussen direct en indirect?"`,s:-1,min:15,r:`Karlijn legt het uit. Een kwartier. Met voorbeelden. Met glimlach.`}]}],
+ fin:s=>s.ls>=1?{pts:2,done:['drank'],fx:x=>fix(x,'uren','je uren'),txt:`Karlijn geeft je de sleutel van de drankkast. "Fijne borrel! En maandag weer, hè."`}
+  :{pts:0,flag:'droog',txt:`Geen uren, geen drankkast. Karlijn zegt het met de vriendelijkste glimlach die je ooit hebt gezien.`}},
+
+agenda:{who:'romy',puzzle:1}
+};
+
+/* ==================== PUZZELBLOKKEN ====================
+   Gebruikt door het spel én de voorbeeldpagina.
+   PUZ.x.mount(element, klaar, {embed, giveUp})
+   klaar({win:true|false, zetten}) wordt één keer aangeroepen. */
+const PUZ=(()=>{
+const rep=(id,t,win)=>`<div class="reply${win?' win':''}">${av(id)}<p>${t}</p></div>`;
+const who=id=>`<div class="who">${av(id)}<div><b>${esc(TEAM[id].naam)}</b><span>${esc(TEAM[id].rol)}</span></div></div>`;
+const head=(k,o)=>o.embed?'':`${who(P[k].wie)}<div class="say">${P[k].intro}</div>`;
+const rules=k=>`<ul class="rules">${P[k].regels.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+const P={};
+
+/* ---------- De cv aansluiten (Olaf) ---------- */
+const N=1,E=2,Z=4,W=8,DIRS=[[N,0,-1],[E,1,0],[Z,0,1],[W,-1,0]],OPP={1:4,2:8,4:1,8:2};
+const rot=m=>((m<<1)|(m>>3))&15;
+const SOL=[ // [kolom,rij,type,mask]: elk vakje doet mee, de oplossing heeft nergens een open eind
+ [0,0,'rad',E],[1,0,'buis',W|E],[2,0,'buis',W|E|Z],[3,0,'buis',W|E],[4,0,'buis',W|E],[5,0,'rad',W],
+ [0,1,'ketel',E],[1,1,'pomp',W|E],[2,1,'buis',N|E|Z|W],[3,1,'buis',W|E],[4,1,'buis',W|E],[5,1,'buis',W|Z],
+ [0,2,'buis',E|Z],[1,2,'buis',E|W|Z],[2,2,'buis',N|W],[3,2,'rad',E],[4,2,'buis',E|W],[5,2,'buis',N|W|Z],
+ [0,3,'rad',N],[1,3,'buis',N|E],[2,3,'rad',W],[3,3,'rad',E],[4,3,'buis',E|W],[5,3,'buis',N|W]];
+const SCR=[0,1,2,3,1,0, 0,2,1,2,3,1, 3,1,2,0,1,2, 0,3,0,0,3,2];
+P.cv={titel:'De cv aansluiten',wie:'olaf',
+ intro:'<p>Het is 14 graden. Olaf staat bij de ketel met een tekening die volgens hem "ongeveer" klopt. "Draai de buizen zo dat het warme water bij alle zes de radiatoren komt. En let op de pomp: die moet wél de goede kant op pompen."</p>',
+ regels:['Tik op een buis om hem een kwartslag te draaien.','De ketel en de radiatoren liggen vast. Alle zes de radiatoren moeten warm worden.','Elke buis doet mee: nergens mag een open eind zitten, ook niet aan de rand.','De pijl op de pomp moet van de ketel af wijzen.'],
+ mount(el,done,o={}){
+  let tiles,moves,ok,hint=0,showH=false,klaar=false;
+  const reset=()=>{tiles=SOL.map(([c,r,t,m],i)=>{let mm=m,arrow=E;if(t!='ketel'&&t!='rad')for(let k=0;k<SCR[i];k++){mm=rot(mm);arrow=rot(arrow)}return {c,r,t,m:mm,arrow,fix:t=='ketel'||t=='rad'}});moves=0;ok=false};
+  const at=(c,r)=>tiles.find(x=>x.c==c&&x.r==r);
+  function flow(){
+   const start=tiles.find(x=>x.t=='ketel'),seen=new Set([start]),q=[start];let pompFout=false;
+   while(q.length){const t=q.shift();
+    for(const [d,dx,dy] of DIRS){if(!(t.m&d))continue;const n=at(t.c+dx,t.r+dy);if(!n||!(n.m&OPP[d]))continue;
+     if(!seen.has(n)){seen.add(n);q.push(n);if(n.t=='pomp'&&n.arrow!==(n.m&~OPP[d]))pompFout=true}}}
+   const leaks=new Set();let open=0;
+   for(const t of tiles)for(const [d,dx,dy] of DIRS){if(!(t.m&d))continue;const n=at(t.c+dx,t.r+dy);if(!n||!(n.m&OPP[d])){open++;leaks.add(t)}}
+   const rads=tiles.filter(x=>x.t=='rad');return {seen,leaks,open,warm:rads.filter(x=>seen.has(x)).length,rads:rads.length,pompFout}}
+  function svg(t,on,leak){
+   const col=on?'#d42a3c':'#9aa3a8';let s='';
+   if(t.t=='ketel')return `<svg viewBox="0 0 60 60"><path d="M30 30H60" stroke="${col}" stroke-width="12"/><rect x="6" y="8" width="34" height="44" rx="6" fill="#fff" stroke="#17251e" stroke-width="3"/><path d="M23 40c-6-3-6-10 0-16 1 5 4 5 4 9 3-2 3-5 2-8 6 5 6 12 0 15" fill="#f08a24"/><text x="23" y="50" font-size="8" text-anchor="middle" font-weight="800" fill="#17251e" font-family="Nunito,sans-serif">ketel</text></svg>`;
+   for(const [d] of DIRS)if(t.m&d)s+=`<path d="${{1:'M30 30V0',2:'M30 30H60',4:'M30 30V60',8:'M30 30H0'}[d]}" stroke="${col}" stroke-width="12"/>`;
+   if(t.t=='rad')return `<svg viewBox="0 0 60 60">${s}<rect x="8" y="14" width="44" height="32" rx="4" fill="${on?'#ffd9c2':'#e8ecee'}" stroke="${col}" stroke-width="3"/><path d="M17 18v24M25 18v24M33 18v24M41 18v24" stroke="${col}" stroke-width="2"/>${on?'<path d="M20 10q-3-3 0-6M30 10q-3-3 0-6M40 10q-3-3 0-6" fill="none" stroke="#f08a24" stroke-width="2"/>':''}</svg>`;
+   if(t.t=='pomp')s+=`<circle cx="30" cy="30" r="15" fill="#fff" stroke="${col}" stroke-width="3"/><path d="M30 19l8 13h-16Z" fill="#17251e" transform="rotate(${{1:0,2:90,4:180,8:270}[t.arrow]} 30 30)"/>`;
+   else s+=`<circle cx="30" cy="30" r="8" fill="${col}"/>`;
+   if(leak&&on)s+=`<path d="M48 44q4 6 0 9q-4-3 0-9Z" fill="#3b82c4"/><path d="M12 46q3 5 0 7q-3-2 0-7Z" fill="#3b82c4"/>`;
+   return `<svg viewBox="0 0 60 60">${s}</svg>`}
+  function msg(f){
+   if(f.open)return `Er ${f.open==1?'zit nog één open eind':'zitten nog '+f.open+' open einden'} in het systeem. ${[...f.leaks].some(t=>f.seen.has(t))?'Het water loopt al over de vloer. Geen lekker genieten.':'Elke buis moet ergens op aansluiten.'}`;
+   if(f.pompFout)return 'Hij loopt rond, maar de pomp pompt de verkeerde kant op. Draai hem eens om.';
+   if(f.warm<f.rads)return `${f.warm} van de ${f.rads} radiatoren worden warm. Nog even doorzoeken.`;
+   return ''}
+  const hints=['Begin bij de radiatoren: die liggen vast en wijzen al naar de buis waar ze op moeten aansluiten.','Een buis die naar de rand wijst, lekt altijd. Begin in de hoeken en werk naar binnen.','Kijk naar de pijl op de pomp: die moet weg van de ketel wijzen, richting de radiatoren.'];
+  function draw(){
+   const f=flow();let g='';
+   for(let r=0;r<4;r++)for(let c=0;c<6;c++){const t=at(c,r);g+=`<button class="${t.fix?'fx':''}" data-i="${tiles.indexOf(t)}" aria-label="${t.t=='buis'?'buis, tik om te draaien':t.t}">${svg(t,f.seen.has(t),f.leaks.has(t))}</button>`}
+   const m=msg(f);if(!m&&!ok){ok=true;if(!klaar){klaar=true;done&&done({win:true,zetten:moves})}}
+   const t=klaar&&!ok?'Je laat het aan Olaf over. Die kijkt alweer uit het raam.':ok?`Lekker genieten! Alle zes radiatoren warm, niks lekt en de pomp draait de goede kant op. Gelukt in ${moves} draaiingen.`:(showH?hints[hint-1]:m);
+   el.innerHTML=`${head('cv',o)}${rules('cv')}${rep('olaf',t,ok)}<div class="cv">${g}</div>
+   <div class="bar"><span class="pill">${moves} draaiingen</span>${klaar?'':`<button class="sm" data-a="hint" ${hint>=3?'disabled':''}>Tip van Olaf (${3-hint})</button><button class="sm" data-a="reset">Opnieuw</button>${o.giveUp?'<button class="sm" data-a="op">Opgeven</button>':''}`}</div>`}
+  el.onclick=e=>{const b=e.target.closest('button');if(!b||klaar)return;
+   if(b.dataset.a=='reset'){reset();hint=0;showH=false;draw();return}
+   if(b.dataset.a=='hint'){hint++;showH=true;draw();return}
+   if(b.dataset.a=='op'){klaar=true;draw();done&&done({win:false,zetten:moves});return}
+   if(b.dataset.i==null)return;const t=tiles[+b.dataset.i];if(t.fix)return;
+   t.m=rot(t.m);t.arrow=rot(t.arrow);moves++;showH=false;draw()};
+  reset();draw();
+ }};
+
+/* ---------- De groepenkast (Leon) ---------- */
+const MAXW=3680;
+const DEV=[['koffie','Koffieautomaat',2200],['fri','Frituurpan (bitterballen)',2000],['wk','Waterkoker',2000],['gourmet','Gourmetstel van Marcel',1500],['cv','Cv-pomp',100],['lamp','Kerstlampjes',60],['spk','Speaker van Hendrik',100],['lap','Laptopladers',300]];
+const GRP=[{n:'Groep 1',pre:['printer','Printer (zit er al op)',800]},{n:'Groep 2'},{n:'Groep 3'},{n:'Groep 4'}];
+P.kast={titel:'De groepenkast',wie:'leon',
+ intro:'<p>Leon staat bij de groepenkast, telefoon tussen schouder en oor. "Alles moet erop voor de borrel. Maar als een groep te veel krijgt, gaat alles uit. Verdeel jij ze even? Ik moet net deze storing nog…"</p>',
+ regels:['Tik op een apparaat en daarna op een groep. Tik op een aangesloten apparaat om het terug te halen.','Per groep maximaal 3680 watt (16 ampère).','De cv-pomp moet op een eigen groep, zonder iets anders erbij.','De speaker niet bij de frituurpan, anders bromt hij.','Druk op Inschakelen als alles aangesloten is.'],
+ mount(el,done,o={}){
+  let at,sel,pogingen,uit,ok,tekst,klaar=false;
+  const reset=()=>{at={};sel=null;pogingen=0;uit=null;ok=false;tekst='Eerst alles aansluiten, dan inschakelen. Tik op een apparaat om te beginnen.'};
+  const inGrp=g=>DEV.filter(d=>at[d[0]]===g);
+  const watt=g=>inGrp(g).reduce((s,d)=>s+d[2],0)+(GRP[g].pre?GRP[g].pre[2]:0);
+  function check(){
+   const los=DEV.filter(d=>at[d[0]]==null);if(los.length)return [null,`Er ${los.length==1?'moet nog één apparaat':'moeten nog '+los.length+' apparaten'} aangesloten worden.`];
+   for(let g=0;g<4;g++)if(watt(g)>MAXW)return [g,`Klik. ${GRP[g].n} valt uit: ${watt(g)} watt is te veel voor één groep.`];
+   const cg=at.cv;if(inGrp(cg).length>1||GRP[cg].pre)return [cg,`Klik. ${GRP[cg].n} valt uit. De cv-pomp moet echt op een eigen groep, anders zitten we straks weer in de kou.`];
+   if(at.spk===at.fri)return [at.fri,'Het werkt… maar de speaker bromt zodra de frituurpan aangaat. Hendrik gaat dit horen.'];
+   return [-1,'']}
+  function draw(){
+   const tray=DEV.filter(d=>at[d[0]]==null).map(d=>`<button class="dev${sel==d[0]?' sel':''}" data-d="${d[0]}">${d[1]}<small>${d[2]} W</small></button>`).join('')||'<span class="watt">Alles is aangesloten.</span>';
+   const grps=GRP.map((g,i)=>{const w=watt(i),p=Math.min(100,w/MAXW*100);
+    return `<div class="grp${uit===i?' trip':''}" data-g="${i}" role="button" tabindex="0"><b><span>${g.n}</span><span class="watt">${w} / ${MAXW} W</span></b><div class="meter"><i class="${w>MAXW?'ov':w>3000?'hi':''}" style="width:${p}%"></i></div>
+    ${g.pre?`<span class="dev pre">${g.pre[1]}<small>${g.pre[2]} W</small></span>`:''}${inGrp(i).map(d=>`<button class="dev${sel==d[0]?' sel':''}" data-d="${d[0]}">${d[1]}<small>${d[2]} W</small></button>`).join('')}</div>`}).join('');
+   el.innerHTML=`${head('kast',o)}${rules('kast')}${rep('leon',tekst,ok)}
+   <div class="tray">${tray}</div><div class="kast">${grps}</div>
+   <div class="bar">${klaar?'':`<button class="go" data-a="aan">Inschakelen</button>`}<span class="pill">${pogingen} ${pogingen==1?'poging':'pogingen'}</span>${klaar?'':`<button class="sm" data-a="reset">Opnieuw</button>${o.giveUp?'<button class="sm" data-a="op">Opgeven</button>':''}`}</div>`}
+  el.onclick=e=>{
+   const b=e.target.closest('[data-a],[data-d],[data-g]');if(!b||klaar)return;
+   if(b.dataset.a=='reset'){reset();draw();return}
+   if(b.dataset.a=='op'){klaar=true;tekst='Leon kijkt op de klok. "Weet je wat? Ik prik het gewoon ergens in. Het zal wel gaan."';draw();done&&done({win:false,zetten:pogingen});return}
+   if(b.dataset.a=='aan'){const [g,m]=check();if(g===null){tekst=m;draw();return}pogingen++;
+    if(g===-1){ok=klaar=true;uit=null;tekst=`Alles brandt, alles draait, niks valt uit. "Top!" zegt Leon, terwijl zijn telefoon alweer gaat. Gelukt in ${pogingen} ${pogingen==1?'poging':'pogingen'}.`;draw();done&&done({win:true,zetten:pogingen});return}
+    uit=g;tekst=m;draw();return}
+   const grp=e.target.closest('[data-g]');
+   if(grp&&sel&&b.dataset.d!==sel){at[sel]=+grp.dataset.g;sel=null;uit=null;tekst='Aangesloten. Volgende?';draw();return}
+   if(b.dataset.d){const d=b.dataset.d;if(at[d]!=null&&sel!==d){delete at[d];sel=d}else sel=sel===d?null:d;uit=null;if(sel)tekst=`${DEV.find(x=>x[0]==sel)[1]}: op welke groep?`;draw();return}};
+  el.onkeydown=e=>{if((e.key=='Enter'||e.key==' ')&&e.target.dataset.g!=null){e.preventDefault();e.target.click()}};
+  reset();draw();
+ }};
+
+/* ---------- Inparkeren (Sander) ---------- */
+const CARS=[['X','Tesla met boom',2,0,2,1,''],['A','Bakfiets van Ari',1,2,2,0,'#2f855a'],['B','Busje van Olaf',0,3,3,0,'#3b6db3'],
+ ['C','Aannemer',3,1,3,1,'#c26a1b'],['D','Kaasleverancier',2,5,3,0,'#d4a514'],['E','Nout',0,4,2,1,'#5b4b8a'],
+ ['F','Leon',4,4,2,0,'#2c7a7b'],['G','Nieuwe auto van Hendrik',5,0,2,1,''],['H','Wilbert',3,0,2,0,'#6b7570'],['I','Karlijn',4,2,2,1,'#c53030']];
+P.park={titel:'Inparkeren',wie:'sander',
+ intro:'<p>Sander staat met de boom op zijn glitter-Tesla op de parkeerplaats. Die staat helemaal klem. "Ik moet om kwart voor vier bij de deur staan. Kun jij de rest even opzij schuiven? Ik heb uitgerekend dat het in acht zetten kan."</p>',
+ regels:['Tik op een voertuig en daarna op een leeg vak in dezelfde rij of kolom om het te verschuiven.','Voertuigen rijden alleen vooruit of achteruit, niet opzij.','Krijg de Tesla naar de deur, rechts.'],
+ mount(el,done,o={}){
+  let cars,sel,moves,ok,tekst,klaar=false,hk=0;
+  const HENDRIK=['Hendrik staat ineens naast je. "Voorzichtig! Die is gloednieuw, nog nét vóór de jaarwisseling geleverd. Wist je dat hij…"','Hendrik loopt met je mee. "Rustig aan, hè. Hij heeft adaptieve cruise control. En stoelverwarming. En…"','"Mooi hè?" zegt Hendrik. "Ik moet je trouwens nog vertellen over de garantie."','Hendrik aait over het dak. "Dat lak is speciaal. Ik heb er drie kleuren voor bekeken. Wil je de andere twee zien?"'];
+  const reset=()=>{cars=CARS.map(c=>({id:c[0],n:c[1],r:c[2],c:c[3],l:c[4],h:c[5],k:c[6]}));sel=null;moves=0;ok=false;tekst='Tik op een voertuig om het te kiezen.'};
+  const cellsOf=v=>Array.from({length:v.l},(_,i)=>v.h?[v.r,v.c+i]:[v.r+i,v.c]);
+  const occ=(r,c,skip)=>cars.find(v=>v!==skip&&cellsOf(v).some(([a,b])=>a==r&&b==c));
+  function tryMove(v,r,c){
+   if(v.h?r!=v.r:c!=v.c)return 'Dat voertuig kan alleen '+(v.h?'naar links of rechts':'naar voren of achteren')+'.';
+   let nr=v.r,nc=v.c;if(v.h)nc=c<v.c?c:c-v.l+1;else nr=r<v.r?r:r-v.l+1;
+   const lo=v.h?Math.min(v.c,nc):Math.min(v.r,nr),hi=(v.h?Math.max(v.c,nc):Math.max(v.r,nr))+v.l-1;
+   for(let i=lo;i<=hi;i++){const x=v.h?occ(v.r,i,v):occ(i,v.c,v);if(x)return `${x.n} staat in de weg.`}
+   v.r=nr;v.c=nc;moves++;return ''}
+  const won=()=>{const x=cars.find(c=>c.id=='X');if(x.c+x.l<6)return false;ok=klaar=true;sel=null;
+   tekst=moves<=8?`Precies op tijd, in ${moves} zetten. "Zoals gepland," zegt Sander. Hij lijkt bijna te glimlachen.`:`Gelukt, in ${moves} zetten. Sander kijkt op zijn horloge. "Ik had er acht gepland. Maar goed."`;
+   draw();done&&done({win:true,zetten:moves});return true};
+  function draw(){
+   let g='';
+   for(let r=0;r<6;r++)for(let c=0;c<6;c++)g+=`<button class="c" style="grid-row:${r+1};grid-column:${c+1}" data-r="${r}" data-c="${c}" aria-label="vak ${r+1},${c+1}"></button>`;
+   cars.forEach(v=>g+=`<button class="car${v.id=='X'?' x':v.id=='G'?' nieuw':''}${sel===v.id?' sel':''}" data-v="${v.id}" style="grid-row:${v.r+1}/span ${v.h?1:v.l};grid-column:${v.c+1}/span ${v.h?v.l:1};${v.k?'background:'+v.k:''}">${v.id=='X'?`<canvas class="glit" aria-hidden="true"></canvas><span>${v.n}</span>`:v.n}</button>`);
+   el.innerHTML=`${head('park',o)}${rules('park')}${rep('sander',tekst,ok)}
+   <div class="lot">${g}<span class="exit">Deur ▸</span></div>
+   <div class="bar"><span class="pill">${moves} zetten</span>${klaar?'':`<button class="sm" data-a="reset">Opnieuw</button>${o.giveUp?'<button class="sm" data-a="op">Opgeven</button>':''}`}</div>`;
+   glitterStart()}
+  el.onclick=e=>{const b=e.target.closest('button');if(!b||klaar)return;
+   if(b.dataset.a=='reset'){reset();draw();return}
+   if(b.dataset.a=='op'){klaar=true;sel=null;tekst='Sander zucht en belt de aannemer om zijn bus te verplaatsen. "Niet volgens planning."';draw();done&&done({win:false,zetten:moves});return}
+   if(b.dataset.v){sel=sel===b.dataset.v?null:b.dataset.v;const v=cars.find(x=>x.id==sel);tekst=v?(v.id=='G'?HENDRIK[hk++%HENDRIK.length]:`${v.n} gekozen. Waarheen?`):'Tik op een voertuig om het te kiezen.';draw();return}
+   if(b.dataset.r!=null){if(!sel){tekst='Kies eerst een voertuig.';draw();return}
+    const err=tryMove(cars.find(x=>x.id==sel),+b.dataset.r,+b.dataset.c);tekst=err||(sel=='G'?HENDRIK[hk++%HENDRIK.length]:'Verschoven.');if(!err&&won())return;draw()}};
+  el.onkeydown=e=>{if(!sel||klaar)return;const v=cars.find(x=>x.id==sel),k={ArrowLeft:[0,-1],ArrowRight:[0,1],ArrowUp:[-1,0],ArrowDown:[1,0]}[e.key];if(!k)return;
+   if((v.h&&k[0])||(!v.h&&k[1]))return;e.preventDefault();
+   const tr=v.h?v.r:(k[0]<0?v.r-1:v.r+v.l),tc=v.h?(k[1]<0?v.c-1:v.c+v.l):v.c;if(tr<0||tr>5||tc<0||tc>5)return;
+   const err=tryMove(v,tr,tc);tekst=err||'Verschoven.';if(!err&&won())return;draw();el.querySelector(`[data-v="${sel}"]`)?.focus()};
+  reset();draw();
+ }};
+
+/* ---------- Glitter op de Tesla ----------
+   Honderden piepkleine glinsterende deeltjes die elk op hun eigen
+   moment oplichten, plus af en toe een sterretje dat flitst. */
+const COLS=['255,255,255','255,226,140','255,120,200','140,230,255','205,170,255','255,255,255'];
+let raf=0;const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function paint(t){
+ const list=document.querySelectorAll('canvas.glit');
+ list.forEach(cv=>{const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;const dpr=Math.min(2,devicePixelRatio||1);
+  if(cv.width!=Math.round(w*dpr)||!cv._p){cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);
+   cv._p=Array.from({length:Math.round(w*h/9)},()=>({x:Math.random()*w,y:Math.random()*h,r:.35+Math.random()*1.1,c:COLS[Math.random()*COLS.length|0],ph:Math.random()*6.3,sp:.8+Math.random()*3.2}))}
+  const x=cv.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,w,h);
+  const s=t/1000;
+  for(const p of cv._p){const v=Math.max(0,Math.sin(s*p.sp+p.ph)),a=still?.6:.15+.85*v**4;
+   x.fillStyle=`rgba(${p.c},${a.toFixed(3)})`;x.beginPath();x.arc(p.x,p.y,p.r,0,6.283);x.fill();
+   if(!still&&v>.985&&p.r>.9){const L=p.r*7;x.strokeStyle=`rgba(255,255,255,${(v-.985)*60})`;x.lineWidth=.8;
+    x.beginPath();x.moveTo(p.x-L,p.y);x.lineTo(p.x+L,p.y);x.moveTo(p.x,p.y-L);x.lineTo(p.x,p.y+L);x.stroke()}}});
+ raf=list.length&&!still?requestAnimationFrame(paint):0}
+function glitterStart(){if(!raf)raf=requestAnimationFrame(paint)}
+return P;
+})();
+
+/* ===================== AGENDAPUZZEL =====================
+   Nout kan maar op één plek tegelijk zijn: per tijdstip maar één
+   afspraak, over alle vijf de agenda's samen. */
+const TIMES=['16:30','17:00','17:30','18:00','18:30','19:00','19:30','20:00','20:30','21:00'];
+const BROWS=[1,2];
+const AG=['ReicHealth','Projecten','Pand','Netwerk','Privé'];
+const PZ0=[
+ {id:'cwz',a:0,t:'Overleg CWZ',s:1,l:2,note:'1 uur'},
+ {id:'off',a:0,t:'Offerte versturen',s:3,l:1,after:'cwz',note:'na Overleg CWZ'},
+ {id:'aan',a:1,t:'Aannemer bellen',s:2,l:1,max:3,note:'vóór 18:30'},
+ {id:'ins',a:2,t:'Installateur',s:4,l:1,max:8,note:'uiterlijk 20:30'},
+ {id:'bur',a:3,t:'Borrel bij de buren',s:1,l:2,x:1,note:'mag afgezegd'},
+ {id:'tms',a:3,t:'Teams-call bestuur',s:5,l:2,fix:1,note:'ligt vast'},
+ {id:'eten',a:4,t:'Avondeten',s:7,l:1,fix:1,note:'ligt vast'}
+];
+const MAXM=9;
+const pzNew=()=>({it:JSON.parse(JSON.stringify(PZ0)),sel:null,moves:0,hints:0,msg:'Tik op een afspraak en daarna op een leeg vakje in dezelfde agenda. Let op: Nout kan maar op één plek tegelijk zijn.'});
+const live=P=>P.it.filter(x=>!x.gone);
+const occ=(P,row)=>live(P).filter(x=>row>=x.s&&row<x.s+x.l);
+const conflictRows=P=>TIMES.map((_,r)=>occ(P,r).length>1);
+const afterOk=(P,x)=>{if(!x.after)return true;const o=P.it.find(y=>y.id==x.after);return x.s>=o.s+o.l};
+function pzProblem(P){
+ const cr=conflictRows(P),n=cr.filter(Boolean).length;
+ if(n)return `Nog ${n} ${n==1?'tijdstip':'tijdstippen'} waarop Nout op twee plekken tegelijk moet zijn.`;
+ if(BROWS.some(r=>occ(P,r).length))return 'Om 17:00 en 17:30 staat er nog iets. Daar moet de borrel komen.';
+ const bad=live(P).find(x=>!afterOk(P,x));if(bad)return `"${bad.t}" moet ${bad.note}.`;
+ return '';
+}
+function canPut(P,x,st){if(st<0||st+x.l>TIMES.length)return 'Dat past niet meer in de dag.';if(x.max!=null&&st>x.max)return `"${x.t}" moet ${x.note}.`;
+ for(const o of live(P)){if(o===x||o.a!=x.a)continue;if(st<o.s+o.l&&o.s<st+x.l)return `In dezelfde agenda zit "${o.t}" al op die plek.`}return ''}
+const HINTS=[
+ [P=>!P.it.find(x=>x.id=='bur').gone,'Die borrel bij de buren valt precies over onze borrel heen. Afzeggen. Daar wil hij stiekem toch niet heen.'],
+ [P=>P.it.find(x=>x.id=='aan').s!=0,'"Aannemer bellen" moet vóór half zeven. Om 16:30 is verder nog niks.'],
+ [P=>P.it.find(x=>x.id=='cwz').s!=3,'Het overleg CWZ duurt een uur. Na de borrel zit er precies één uur tussen voor de Teams-call.'],
+ [()=>true,'Offerte na het overleg, installateur uiterlijk half negen. Dan blijft er maar één volgorde over.']
+];
+
+function pzV(){
+ const P=S.pz,left=MAXM-P.moves,cr=conflictRows(P);
+ let g=`<span style="grid-row:1;grid-column:1"></span>${AG.map((a,i)=>`<span class="pzag" style="grid-row:1;grid-column:${i+2}">${a}</span>`).join('')}`;
+ TIMES.forEach((t,r)=>{const b=BROWS.includes(r);
+  g+=`<span class="pzt${b?' tg':''}${cr[r]?' cf':''}" style="grid-row:${r+2}">${t}</span>`;
+  AG.forEach((a,ai)=>g+=`<button class="pc${b?' tg':''}${cr[r]?' cf':''}" style="grid-row:${r+2};grid-column:${ai+2}" data-a="pc" data-g="${ai}" data-r="${r}" aria-label="${a} ${t}"></button>`)});
+ P.it.forEach((x,i)=>{if(x.gone)return;const cf=occ(P,x.s).length>1||(x.l>1&&occ(P,x.s+1).length>1)||BROWS.some(r=>r>=x.s&&r<x.s+x.l);
+  g+=`<button class="pb${x.fix?' fix':''}${x.x?' x':''}${cf?' cf':''}${P.sel===i?' sel':''}" style="grid-row:${x.s+2}/span ${x.l};grid-column:${x.a+2}" data-a="pb" data-i="${i}">${esc(x.t)}<small>${esc(x.note||'')}</small></button>`});
+ const sel=P.sel!=null&&P.it[P.sel];
+ return `<div class="stp"><span>Eindbaas · De vijf agenda's van Nout</span></div>${whoV('romy')}
+ <div class="say"><p>Romy draait haar scherm naar je toe. Vijf agenda's, allemaal van Nout, en ze lopen allemaal door elkaar. "Om vijf uur moet hij de borrel openen. Dan moet hij van 17:00 tot 18:00 helemaal vrij zijn. En hij kan maar op één plek tegelijk zijn, dus per tijdstip mag er in alle vijf de agenda's samen maar één afspraak staan."</p></div>
+ <div class="reply">${av('romy')}<p>${P.msg}</p></div>
+ <div class="pzw"><div class="pzg">${g}</div></div>
+ <div class="pzbar"><span class="pill" style="background:var(--ink);color:#fff">Nog ${left} zetten</span>
+ ${sel&&sel.x?'<button class="sm" data-a="px">Afspraak afzeggen</button>':''}
+ <button class="sm" data-a="ph" ${P.hints>=3?'disabled':''}>Hint van Romy (${3-P.hints})</button>
+ <button class="sm" data-a="pg">Opgeven</button></div>`}
+
+function pzEnd(win){
+ S.t=Math.max(S.t,BORREL-5);
+ const bonus=4-Math.min(2,S.pz.hints);
+ if(win){S.d.nout=1;S.pts+=bonus;S.res={who:'nout',txt:`Om precies vijf uur loopt Nout de kantine in. Telefoon in zijn zak (bijna helemaal). "Ik had ineens overal een gat in mijn agenda's. Geen idee hoe." Romy knipoogt naar je.`,fin:`Nout opent de borrel. Hij heeft voor iedereen alle aandacht. Terwijl hij ondertussen nog één mailtje stuurt.`,done:['nout'],dp:bonus,dm:0,item:''}}
+ else{S.f.noutlaat=1;S.res={who:'romy',txt:`Romy zucht. "Dan maar zo." Ze stuurt Nout een berichtje: "Borrel. Nu. Echt."`,fin:`Nout zal later komen. Hij moet nog op twee plekken tegelijk zijn.`,done:[],dp:0,dm:0,item:''}}
+ S.pz=null;S.sd.agenda=1;S.scene='agenda';S.scr='spel';
+}
+function pzClick(a,b){
+ const P=S.pz;
+ if(a=='pb'){const i=+b.dataset.i,x=P.it[i];
+  if(x.fix){P.msg=`"${x.t}" ligt vast. Daar komen we niet aan.`;P.sel=null;return}
+  P.sel=i;P.msg=x.x?`"${x.t}"… Verplaatsen mag, maar afzeggen mag ook.`:`"${x.t}" geselecteerd. Waar in de agenda ${x.a==0?'van ReicHealth':AG[x.a]} moet hij heen?`;return}
+ if(a=='pc'){if(P.sel==null){P.msg='Kies eerst een afspraak.';return}
+  const x=P.it[P.sel],ag=+b.dataset.g,r=+b.dataset.r;
+  if(ag!=x.a){P.msg=`Afspraken blijven in hun eigen agenda. "${x.t}" hoort bij ${AG[x.a]}.`;return}
+  const err=canPut(P,x,r);if(err){P.msg=err;return}
+  x.s=r;P.moves++;P.sel=null;const pr=pzProblem(P);P.msg=pr||'Klaar!'}
+ if(a=='px'){const x=P.it[P.sel];x.gone=1;P.moves++;P.sel=null;P.msg=`"${x.t}" is afgezegd. Nout zal het niet missen. ${pzProblem(P)}`}
+ if(a=='ph'){if(P.hints>=3)return;P.hints++;P.msg=HINTS.find(h=>h[0](P))[1]}
+ if(a=='pg'){pzEnd(false);return}
+ if(!pzProblem(P)){pzEnd(true);return}
+ if(P.moves>=MAXM)pzEnd(false);
+}
+
+/* ===================== WEERGAVE ===================== */
+const $=q=>document.querySelector(q);
+function av(id,cls){const m=TEAM[id];return `<div class="av${cls?' '+cls:''}">${m.foto?`<img src="${esc(m.foto)}" alt="${esc(m.naam)}" data-e="${m.emoji}" onerror="this.parentNode.textContent=this.dataset.e">`:`<span aria-hidden="true">${m.emoji}</span>`}</div>`}
+function sceneFoto(){const k=SCENEFOTO[S.scene+':'+S.st],f=k&&TEAM[k].scene;return f?`<img class="scenefoto" src="${esc(f)}" alt="" onerror="this.remove()">`:''}
+function whoV(id){const m=TEAM[id];return `<div class="who">${av(id)}<div><b>${esc(m.naam)}</b><span>${esc(m.rol)}</span></div></div>`}
+const step=()=>SC[S.scene].steps[S.st];
+const stepWho=()=>step().who||SC[S.scene].who;
+function vis(st){return st.c.map((c,i)=>[c,i]).filter(([c])=>(!c.need||c.need.some(x=>has(S,x)))&&(!c.when||c.when(S)))}
+
+function titelV(){
+ const ids=Object.keys(TEAM).filter(k=>k!='duo'&&k!='verteller');
+ return `<h2>Je eerste werkdag</h2><div class="say"><p>Je bent de nieuwste collega van ReicHealth. Je eerste klus? De kerstborrel van vanmiddag om 17:00 redden.</p><p>Je collega's, elk met hun eigen eigenaardigheden, gaan je daarbij helpen. Of juist niet. Je kiest zelf welke taak je oppakt, en elk gesprek telt. Wat je verprutst, moet je later weer rechtzetten.</p></div>
+ <div class="cast">${ids.map(k=>`<div>${av(k,'s')}${esc(TEAM[k].naam)}</div>`).join('')}</div>
+ <button class="go" data-a="maak">Maak je personage</button>`}
+
+function maakV(){
+ const p=S.p;
+ return `<h2>Wie ben jij?</h2>
+ <label for="naam">Je naam</label><input id="naam" maxlength="24" autocomplete="off" value="${esc(p.naam)}" placeholder="Bijvoorbeeld Sam">
+ <h3>Je vakgebied</h3><div class="picks">${FOCUS.map(([k,t])=>`<button class="pk" data-a="f" data-v="${k}" aria-pressed="${p.focus==k}">${t}</button>`).join('')}</div>
+ <h3>Je achtergrond</h3><div class="cards">${BG.map(([k,t,,d])=>`<button class="cd" data-a="b" data-v="${k}" aria-pressed="${p.bg==k}"><b>${t}</b><small>${d}</small></button>`).join('')}</div>
+ <h3>Twee eigenschappen (${p.tr.length} van 2)</h3><div class="cards">${TRAITS.map(([k,d])=>`<button class="cd" data-a="t" data-v="${k}" aria-pressed="${p.tr.includes(k)}"><b>${k}</b><small>${d}</small></button>`).join('')}</div>
+ <p class="hint">Je vakgebied, achtergrond en eigenschappen openen onderweg geheime keuzes.</p>
+ <button class="go" id="startb" data-a="start" ${ready()?'':'disabled'}>Begin je eerste werkdag</button>`}
+const ready=()=>S.p.naam.trim()&&S.p.focus&&S.p.bg&&S.p.tr.length==2;
+
+const coreDone=()=>CORE.filter(k=>S.sd[k]).length;
+const canFinish=()=>coreDone()==CORE.length&&S.sd.romy;
+function hubV(){
+ const tasks=HUB.filter(h=>!h.show||h.show(S)).map(h=>{
+  const done=S.sd[h.k],lk=h.lock?h.lock(S):'';
+  return `<button class="cd hub${done?' dn':''}" data-a="go" data-v="${h.k}" ${done||lk?'disabled':''}>${av(h.k=='wilbert'?'wilbert':h.k,'s')}<span><b>${done?'✓ ':''}${h.t}${h.opt?' <em>(optioneel)</em>':''}</b><small>${lk||h.d}</small></span></button>`}).join('');
+ const reps=REP.filter(r=>r.show(S)).map(r=>`<button class="cd hub rp" data-a="go" data-v="${r.k}">${av(SC[r.k].who,'s')}<span><b>Rechtzetten: ${r.t}</b><small>${r.d}</small></span></button>`).join('');
+ const left=CORE.filter(k=>!S.sd[k]).length;
+ const msg=canFinish()?`Alle taken zijn gedaan${reps?', maar er staat nog iets open om recht te zetten':''}. Op naar vijf uur?`
+  :left?`Nog ${left} ${left==1?'taak':'taken'} te gaan. Wilbert komt om kwart over drie langs om te keuren, Sander om kwart voor vier met de boom.`:'Sander kan nu elk moment komen.';
+ return `<h2>Wat pak je nu op?</h2><div class="say"><p>${msg}</p></div>
+ <div class="cards hubs">${tasks}</div>
+ ${reps?`<h3>Rechtzetten</h3><div class="cards hubs">${reps}</div>`:''}
+ ${canFinish()?'<button class="go" data-a="klaar">Afronden: op naar vijf uur</button>':''}`}
+
+function stepsBar(){const sc=SC[S.scene],n=sc.steps.length;let o='';for(let i=0;i<n;i++)o+=`<i class="${i<=S.st?'on':''}"></i>`;return `<div class="stp">${o}<span>${sc.rep?'Rechtzetten · ':''}vraag ${S.st+1} van ${n}</span></div>`}
+function replyV(r){return `<div class="reply">${av(r.who)}<p>${r.txt}</p></div>`}
+/* reactie van een personage: direct onder naam en portret, als tekstballon */
+function talkV(r){return `${whoV(r.who)}<div class="bub"><p>${r.txt}</p></div>`}
+function sayFirst(){if(!S.say)return {top:'',head:whoV(stepWho())};
+ return S.say.who==stepWho()?{top:'',head:talkV(S.say)}:{top:`<div class="was">${talkV(S.say)}</div>`,head:whoV(stepWho())}}
+
+function nodeV(){
+ const st=step();
+ const sf=sayFirst();
+ if(st.puzzle)return `${stepsBar()}${sf.top}${sf.head}${sceneFoto()}<div class="say">${st.text(S)}</div><div id="pzhost" class="pzhost"></div><div id="pzafter"></div>`;
+ const ch=vis(st).map(([c,i])=>{const sp=c.need&&c.need.find(x=>has(S,x));return `<button class="ch${sp?' sp':''}" data-a="c" data-i="${i}">${sp?`<span class="tag">${esc(tagName(sp))}</span>`:''}${c.t}</button>`}).join('');
+ return `${stepsBar()}${sf.top}${sf.head}${sceneFoto()}<div class="say">${st.text(S)}</div><div class="chs">${ch}</div>`}
+function mountPz(){const st=step();S.pres=null;
+ PUZ[st.puzzle].mount($('#pzhost'),r=>{S.pres=r;$('#pzafter').innerHTML='<button class="go" data-a="pzv">Verder</button>'},{embed:true,giveUp:true})}
+
+function resV(){
+ const r=S.res, bits=[];
+ if(r.dp)bits.push(`${r.dp>0?'+':''}${r.dp} gezelligheid`);
+ if(r.dm)bits.push(`${r.dm} minuten`);
+ if(r.done&&r.done.length)bits.push([...new Set(r.done)].map(k=>TODO.find(x=>x[0]==k)[1]).join(', ')+' afgevinkt');
+ if(r.item)bits.push(`Nieuw: ${r.item}`);
+ return `${talkV({who:r.who,txt:r.txt})}${r.fin?`<div class="out"><b>Afloop</b><p>${r.fin}</p></div>`:''}${bits.length?`<p class="delta">${bits.join(' · ')}</p>`:''}<button class="go" data-a="verder">Verder</button>`}
+
+const TRAITLINE={Kletskous:'Hendrik komt speciaal voor jou nog even langs. Voor een praatje van anderhalf uur.',Bourgondiër:'Je staat als eerste bij Marcels kaasplank. En als laatste.',Sportief:'Olaf, Ari en jij plannen een rit. Zonder strakke pakjes.',Perfectionist:'Wilbert zou je goedkeurend toeknikken. Dat gebeurt niet vaak.',Grappenmaker:'Olaf en Leon bieden je een plek in hun duo aan. Het wordt een trio.',Planner:'Romy en jij plannen alvast de borrel van volgend jaar. In alle vijf de agenda\'s van Nout.',Mensenmens:'Karlijn en Jori hebben je al uitgenodigd voor drie lunches.'};
+const AWARDS=[['nout','Vijf Agenda\'s Award'],['olaf','Lekker Genieten Award'],['leon','Altijd Paraat-medaille (voor iedereen tegelijk)'],['marcel','Tevreden Klant Trofee'],['karlijn','Gouden Urenstaat'],['jori','Zelfgemaakt-met-Liefde-prijs'],['hendrik','Langste Verhaal Lint'],['wilbert','Gouden Rolmaat (met cassis)'],['sander','Volgens Planning Beker'],['ardin','Beste Billen van ReicHealth'],['romy','Stille Kracht achter de Planning']];
+
+function eindeV(){
+ const late=Math.max(0,S.t-BORREL), pen=Math.ceil(late/15), sc=Math.max(0,S.pts-pen), dn=TODO.filter(([k])=>S.d[k]).length, f=S.f, d=S.d;
+ const title=sc>=38?'Kerstheld van ReicHealth':sc>=30?'Borrelbaas in opleiding':sc>=20?'Gezellige nieuwkomer':'Overleefd (net)';
+ const L=[];
+ L.push(d.nout?'Om precies vijf uur opent Nout de borrel en geeft hij iedereen zijn volle aandacht. Terwijl hij ondertussen nog één mailtje stuurt.':'Nout komt om kwart voor zes binnen, telefoon aan zijn oor. "Sorry, sorry! Agenda." Daarna geeft hij iedereen alsnog zijn volle aandacht.');
+ if(late)L.push(`Alles was ${late} minuten later klaar dan gepland. Sander heeft het genoteerd.`);
+ L.push(d.keuring?'De lampjes hangen kaarsrecht, goedgekeurd en wel.':d.lampjes?'De lampjes hangen nog steeds scheef. Gelukkig is Wilbert al naar huis.':'Er hangen geen lampjes. De boom doet zijn best.');
+ L.push(f.donker?'De stroom is nog steeds uit. Er brandt één bouwlamp en een handvol kaarsjes. Eerlijk is eerlijk: het is best sfeervol.':(f.koud||!d.verwarming)?'Het is nog steeds frisjes. Iedereen houdt zijn jas aan. Olaf: "Lekker… genieten?"':'Het is lekker warm. Olaf heft zijn glas: "Lekker genieten."');
+ L.push(d.hapjes?'Marcel staat bij de kaas: "En alweer verlaat een tevreden klant het pand."':'De kaas ligt er nog, onaangesneden. Marcel kijkt er vanaf zijn bureau knorrig naar.');
+ L.push(f.droog?'De drankkast blijft dicht. Karlijn schenkt met een glimlach water in. "Maandag je uren, hè?"':'Karlijn deelt de drankjes uit, en vraagt iedereen tussendoor of hun uren al ingevuld zijn.');
+ L.push(f.jorivol?'Jori komt pas om half zes eindelijk zitten. Iemand zet een borreltje voor haar neer.':'Jori proost met een borreltje en deelt haar zelfgemaakte cadeautjes uit.');
+ L.push(d.muziek?'Romy is niet van de dansvloer te slaan, en Hendrik vertelt de monteur nog één keer over Texel.':'Er is geen muziek, dus Romy zingt zelf. Ze is er verrassend goed in.');
+ if(f.duoboos)L.push('Olaf en Leon zijn nog een beetje beledigd, maar tegen het tweede drankje vertellen ze alweer flauwe grappen.');
+ if(S.fixed.length)L.push(`Onderweg heb je rechtgezet: ${S.fixed.join(', ')}. Niet slecht voor je eerste dag.`);
+ S.p.tr.forEach(t=>L.push(TRAITLINE[t]));
+ const aw=AWARDS.map(([k,a])=>`<div class="aw">${av(k,'s')}<div><b>${a}</b><span>${esc(TEAM[k].naam)}${k=='ardin'&&f.billen?' · op jouw voordracht':''}</span></div></div>`).join('');
+ return `<h2>17:00 · De borrel!</h2>
+ <div class="score"><div><span class="big">${sc}</span><small>gezelligheidspunten</small></div><div><span class="big">${dn}/${TODO.length}</span><small>borreltaken af</small></div></div>
+ <div class="say">${L.map(x=>`<p>${x}</p>`).join('')}</div>
+ ${S.items.length?`<h3>In je zak</h3><div class="items">${S.items.map(i=>`<span>${esc(i)}</span>`).join('')}</div>`:''}
+ <h3>De prijsuitreiking</h3>
+ <div class="awards"><div class="aw me"><div class="av s">${esc(S.p.naam.trim().charAt(0).toUpperCase()||'?')}</div><div><b>${title}</b><span>${nm(S)} · ${S.p.tr.map(esc).join(' & ')}</span></div></div>${aw}</div>
+ <div class="msg">${esc(KERSTBOODSCHAP)}<small>${esc(AFZENDER)}</small></div>
+ <p class="hint">Speel nog eens in een andere volgorde, of met een ander vakgebied, een andere achtergrond of andere eigenschappen: er zitten nog geheime keuzes in. En probeer eens wat er gebeurt als het misgaat.</p>
+ <button class="go" data-a="weer">Opnieuw, zelfde personage</button><button class="go alt" data-a="nieuw">Nieuw personage</button>`}
+
+function stat(){
+ const el=$('#stat');
+ if(S.scr=='titel'||S.scr=='maak'||S.scr=='einde'){el.innerHTML='';return}
+ const left=BORREL-S.t,lvl=left<=30?'urg':left<=90?'warn':'',dn=TODO.filter(([k])=>S.d[k]).length;
+ const lt=left>0?`nog ${Math.floor(left/60)?Math.floor(left/60)+' uur ':''}${left%60?left%60+' min':''} tot de borrel`:`${-left} min te laat!`;
+ const wil=!S.sd.wilbert&&!S.d.keuring?`<span class="sbm">Wilbert vertrekt om <b>${fmt(WILBERT)}</b></span>`:'';
+ el.innerHTML=`<div class="sb ${lvl}" role="status"><div class="sbr"><span class="clk">${fmt(S.t)}</span><span class="left">${lt}</span>${lvl=='urg'?`<span class="alarm">${left>0?'Haast je!':'Te laat'}</span>`:''}${wil}<span class="prog">${dn}/${TODO.length} klaar · ${S.pts} gezelligheid</span></div>
+ <div class="chips">${TODO.map(([k,t])=>`<span class="chip${S.d[k]?' on':''}">${S.d[k]?'✓ ':''}${t}</span>`).join('')}</div></div>`}
+
+function stage(){
+ const set=(id,on)=>$('#'+id).classList.toggle('off',!on);
+ set('sl',S.d.versiering);set('lj',S.d.lampjes);set('wa',S.d.verwarming&&!S.f.donker);set('hp',S.d.hapjes);
+ set('mz',S.d.muziek);set('bm',S.d.boom);set('pk',S.d.piek);set('ts',S.d.boom);
+ set('gt',0);set('bs',0);set('dk',S.f.donker);
+ $('#ljr').setAttribute('transform',S.d.keuring?'':'rotate(-5 450 70)');
+ const h=Math.floor(S.t/60)%12,m=S.t%60;
+ $('#hh').setAttribute('transform',`rotate(${(h+m/60)*30})`);$('#mh').setAttribute('transform',`rotate(${m*6})`);
+}
+
+function bulbs(){
+ const C=['#f4b731','#d42a3c','#3fbf6f','#4fa3ff'];let o='';
+ for(let i=0;i<=12;i++){const t=i/12,x=(1-t)**2*300+2*(1-t)*t*450+t*t*600,y=(1-t)**2*56+2*(1-t)*t*112+t*t*56+6,c=C[i%4];
+  o+=`<circle cx="${x}" cy="${y}" r="10" fill="${c}" opacity=".25"/><circle cx="${x}" cy="${y}" r="5" fill="${c}"/>`}
+ $('#ljb').innerHTML=o}
+
+function render(scroll){
+ stage();stat();
+ const a=$('#app');
+ a.innerHTML=S.scr=='titel'?titelV():S.scr=='maak'?maakV():S.scr=='einde'?eindeV():S.scr=='puzzel'?pzV():S.scr=='hub'?hubV():S.res?resV():nodeV();
+ if(S.scr=='spel'&&!S.res&&step().puzzle)mountPz();
+ if(scroll){const r=a.getBoundingClientRect();if(r.top<0||r.top>innerHeight*.75)a.scrollIntoView({block:'start',behavior:'smooth'})}
+}
+
+function apply(o){
+ S.t+=o.min??5;S.pts+=o.pts||0;
+ (o.done||[]).forEach(k=>S.d[k]=1);
+ if(o.item&&!S.items.includes(o.item))S.items.push(o.item);
+ if(o.flag)S.f[o.flag]=1;
+ if(o.fx)o.fx(S);
+}
+function startScene(k){
+ S.scene=k;S.st=0;S.ls=0;S.say=null;S.res=null;S.p0=S.pts;S.t0=S.t;
+ if(SC[k].puzzle){S.pz=pzNew();S.scr='puzzel'}else S.scr='spel';
+}
+/* Wat komt er na een scène? Sommige dingen gebeuren gewoon (lineair), de rest kiest de speler. */
+function nextScene(){
+ const last=S.scene;S.res=null;
+ if(last=='agenda'){S.scr='einde';return}
+ if(last=='uren'){startScene('agenda');return}
+ if(last=='nout'){startScene('karlijn');return}
+ if(S.f.trip){delete S.f.trip;startScene('stroom');return}
+ if(last=='sander'){startScene('ari');return}
+ if(last=='ari'){startScene('romy');return}
+ if(!S.sd.wilbert&&!S.d.keuring&&S.t>=WILBERT){startScene(S.d.lampjes?'wilbert':'wilbertleeg');return}
+ const n=coreDone();
+ if(n>=2&&!S.sd.duo){startScene('duo');return}
+ if(n>=3&&!S.sd.jori){startScene('jori');return}
+ if(!S.sd.sander&&(S.t>=SANDER||n==CORE.length)){startScene('sander');return}
+ S.scr='hub';
+}
+
+function choose(i){chooseObj(step().c[i])}
+function chooseObj(c){
+ const sc=SC[S.scene],st=step(),who=c.rw||st.who||sc.who;
+ const txt=typeof c.r=='function'?c.r(S):c.r;
+ apply(c);S.ls+=c.s||0;
+ const items=[],done=[...(c.done||[])];if(c.item)items.push(c.item);
+ if(!c.end&&S.st+1<sc.steps.length){S.say={who,txt};S.st++;return}
+ let fin=null;
+ if(!c.end){const f=sc.fin(S);apply({...f,min:f.min||0});fin=f.txt;(f.done||[]).forEach(k=>done.push(k));if(f.item)items.push(f.item)}
+ S.say=null;S.sd[S.scene]=1;
+ S.res={who,txt,fin,dp:S.pts-S.p0,dm:S.t-S.t0,done,item:items.join(', ')};
+}
+
+$('#app').addEventListener('click',e=>{
+ if(e.composedPath().some(n=>n.id=='pzhost'))return;
+ const b=e.target.closest('button');if(!b||b.disabled||!b.isConnected)return;
+ const a=b.dataset.a,v=b.dataset.v;if(!a)return;
+ if(a=='pzv'){if(!S.pres)return;const r=S.pres;S.pres=null;chooseObj(step().out(S,r));render(true);return}
+ if(a=='maak')S.scr='maak';
+ else if(a=='f')S.p.focus=v;
+ else if(a=='b')S.p.bg=v;
+ else if(a=='t'){const tr=S.p.tr;if(tr.includes(v))tr.splice(tr.indexOf(v),1);else{if(tr.length>=2)tr.shift();tr.push(v)}}
+ else if(a=='start'){if(!ready())return;startScene('nout')}
+ else if(a=='c')choose(+b.dataset.i);
+ else if(a=='verder')nextScene();
+ else if(a=='go')startScene(v);
+ else if(a=='klaar'){S.f.uren?startScene('uren'):startScene('agenda')}
+ else if(a&&a[0]=='p'&&a.length==2&&S.pz){pzClick(a,b);render(false);return}
+ else if(a=='weer'){const p=S.p;S=fresh(p);startScene('nout')}
+ else if(a=='nieuw'){S=fresh();S.scr='maak'}
+ render(a!='f'&&a!='b'&&a!='t');
+});
+$('#app').addEventListener('input',e=>{if(e.target.id=='naam'){S.p.naam=e.target.value;const sb=$('#startb');if(sb)sb.disabled=!ready()}});
+
+bulbs();
+window.claude?.hot?.snapshot?.(()=>S);
+const boot=d=>{if(d&&d.scr&&d.p&&d.sd&&d.scene&&SC[d.scene])S=d;render()};
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
+}
+</script>
+
+</body>
+</html>
