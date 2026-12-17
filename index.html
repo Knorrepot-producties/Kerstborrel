@@ -158,7 +158,7 @@ h2{font:600 28px/1.1 Fredoka,Nunito,sans-serif;margin:0 0 10px}
 .car.nieuw::after{content:"nieuw";display:block;margin-top:3px;font-size:9px;letter-spacing:.5px;color:#f4b731}
 @media (prefers-reduced-motion:reduce){.car.x{animation:none}}
 @media(max-width:600px){.car{font-size:10px}}
-.scenefoto{display:block;width:100%;max-height:360px;object-fit:cover;border-radius:14px;margin:0 0 14px}
+.scenefoto{display:block;width:auto;max-width:100%;height:auto;max-height:min(70vh,560px);margin:0 auto 14px;border-radius:14px;box-shadow:0 4px 14px rgba(0,0,0,.18)}
 .fl{animation:fall 7s linear infinite}
 @keyframes fall{from{transform:translateY(-20px)}to{transform:translateY(170px)}}
 @media (prefers-reduced-motion:reduce){.fl{animation:none}.stage g{transition:none}}
@@ -308,19 +308,19 @@ h2{font:600 28px/1.1 Fredoka,Nunito,sans-serif;margin:0 0 10px}
    geen foto (bij het portret staat dan de emoji).
    ========================================================== */
 const TEAM={
-  nout:{naam:'Nout',rol:'De grote baas',emoji:'🎩',foto:'Nout.jpeg',scene:''},
-  karlijn:{naam:'Karlijn',rol:'Interieur, HR & de uren',emoji:'💐',foto:'Karlijn.jpeg',scene:''},
-  leon:{naam:'Leon',rol:'Onze E-man',emoji:'💡',foto:'Leon.jpeg',scene:''},
-  olaf:{naam:'Olaf',rol:'Onze W-man',emoji:'🚵',foto:'Olaf.jpeg',scene:''},
-  duo:{naam:'Olaf & Leon',rol:'Het magische duo',emoji:'🤡',foto:'',scene:''},
-  marcel:{naam:'Marcel',rol:'Projectleider installaties',emoji:'🧀',foto:'Marcel.jpeg',scene:''},
-  wilbert:{naam:'Wilbert',rol:'Toezicht op de bouw',emoji:'📏',foto:'Wilbert.jpeg',scene:''},
-  jori:{naam:'Jori',rol:'Projectleider bouwkundig',emoji:'🎁',foto:'Jori.jpeg',scene:''},
-  hendrik:{naam:'Hendrik',rol:'Projectleider bouwkundig',emoji:'💬',foto:'Hendrik.jpeg',scene:''},
-  sander:{naam:'Sander',rol:'Projectleider bouwkundig',emoji:'🏃',foto:'Sander.jpeg',scene:''},
-  ardin:{naam:'Ari',rol:'Projectleider / engineer W',emoji:'🧗',foto:'Ari.jpeg',scene:''},
-  romy:{naam:'Romy',rol:'Projectondersteuning',emoji:'🪜',foto:'Romy.jpeg',scene:''},
-  patrick:{naam:'Patrick',rol:'Collega',emoji:'🙂',foto:'Patrick.jpeg',scene:''},
+  nout:{naam:'Nout',rol:'De grote baas',emoji:'🎩',foto:'Nout.jpeg',scene:'Nout-scene.jpeg'},
+  karlijn:{naam:'Karlijn',rol:'Interieur, HR & de uren',emoji:'💐',foto:'Karlijn.jpeg',scene:'Karlijn-scene.jpeg'},
+  leon:{naam:'Leon',rol:'Onze E-man',emoji:'💡',foto:'Leon.jpeg',scene:'Leon-scene.jpeg'},
+  olaf:{naam:'Olaf',rol:'Onze W-man',emoji:'🚵',foto:'Olaf.jpeg',scene:'Olaf-scene.jpeg'},
+  duo:{naam:'Olaf & Leon',rol:'Het magische duo',emoji:'🤡',foto:'',scene:'Olaf-Leon-scene.jpeg'},
+  marcel:{naam:'Marcel',rol:'Projectleider installaties',emoji:'🧀',foto:'Marcel.jpeg',scene:'Marcel-scene.jpeg'},
+  wilbert:{naam:'Wilbert',rol:'Toezicht op de bouw',emoji:'📏',foto:'Wilbert.jpeg',scene:'Wilbert-scene.jpeg'},
+  jori:{naam:'Jori',rol:'Projectleider bouwkundig',emoji:'🎁',foto:'Jori.jpeg',scene:'Jori-scene.jpeg'},
+  hendrik:{naam:'Hendrik',rol:'Projectleider bouwkundig',emoji:'💬',foto:'Hendrik.jpeg',scene:'Hendrik-scene.jpeg'},
+  sander:{naam:'Sander',rol:'Projectleider bouwkundig',emoji:'🏃',foto:'Sander.jpeg',scene:'Sander-scene.jpeg'},
+  ardin:{naam:'Ari',rol:'Projectleider / engineer W',emoji:'🧗',foto:'Ari.jpeg',scene:'Ari-scene.jpeg'},
+  romy:{naam:'Romy',rol:'Projectondersteuning',emoji:'🪜',foto:'Romy.jpeg',scene:'Romy-scene.jpeg'},
+  patrick:{naam:'Patrick',rol:'Collega',emoji:'🙂',foto:'Patrick.jpeg',scene:'Patrick-scene.jpeg'},
   verteller:{naam:'Ondertussen…',rol:'Op kantoor',emoji:'🎄',foto:'',scene:''}
 };
 const KERSTBOODSCHAP='Lieve collega\'s, wat een jaar! Met zo\'n groep toppers, spetters en prachtige zielen kan het alleen maar goed komen met ons. Fijne feestdagen, en op naar een prachtig 2027!';
@@ -341,7 +341,7 @@ const HUB=[
  {k:'olaf',t:'De verwarming aanzetten',d:'Het is 14 graden. Olaf staat bij de thermostaat. Of bij het raam.'},
  {k:'marcel',t:'De kaasplank',d:'Marcel wil kaas. Maar dan goed.'},
  {k:'hendrik',t:'Muziek regelen',d:'Hendrik heeft een speaker. Als je Hendrik kunt vinden.'},
- {k:'wilbert',t:'Lampjes laten keuren',d:'Wilbert keurt alles. Om kwart over drie komt hij sowieso langs, op weg naar huis.',opt:1,show:s=>!s.sd.wilbert&&!s.d.keuring,lock:s=>!s.d.lampjes?'Eerst moeten de lampjes hangen. Om kwart over drie komt Wilbert sowieso langs.':s.t>=WILBERTWEG?'Wilbert is al naar huis.':''}
+ {k:'wilbert',t:'Lampjes laten keuren',d:'Wilbert keurt alles. Om kwart over drie komt hij sowieso langs, op weg naar huis.',show:s=>!s.sd.wilbert&&!s.d.keuring,lock:s=>!s.d.lampjes?'Eerst moeten de lampjes hangen. Om kwart over drie komt Wilbert sowieso langs.':s.t>=WILBERTWEG?'Wilbert is al naar huis.':''}
 ];
 const REP=[
  {k:'stroom',t:'Stroomstoring oplossen',d:'Het is donker op kantoor. Olaf en Leon wijzen naar elkaar.',show:s=>s.f.donker},
